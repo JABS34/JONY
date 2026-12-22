@@ -1,0 +1,31 @@
+{
+  "quiz": [
+    {"question":"¿Qué medida de tendencia central afectan más los valores extremos?","options":["La media","La mediana","La moda","Ninguna"],"answer":0,"why":"La media usa todos los valores, así que un dato muy grande o muy pequeño la arrastra. La mediana resiste mejor."},
+    {"question":"¿Cuánto vale 5 factorial?","options":["25","120","60","15"],"answer":1,"why":"5 por 4 por 3 por 2 por 1 es 120."},
+    {"question":"¿Cuándo se usan combinaciones en lugar de permutaciones?","options":["Cuando el orden importa","Cuando hay números negativos","Cuando el orden no importa","Cuando los datos son continuos"],"answer":2,"why":"En un comité da igual el orden de los elegidos: combinación. En un podio el orden importa: permutación."},
+    {"question":"¿Cuántas combinaciones de 2 elementos se forman con 5?","options":["20","25","5","10"],"answer":3,"why":"5 factorial entre 2 factorial por 3 factorial es 120 entre 12, es decir, 10."},
+    {"question":"¿Qué valores puede tomar una probabilidad?","options":["Entre 0 y 1","Entre menos 1 y 1","Cualquier número positivo","Solo 0 o 1"],"answer":0,"why":"Cero es un suceso imposible y uno es un suceso seguro. Menos 1 a 1 es el rango de la correlación."},
+    {"question":"Si dos sucesos son independientes, ¿cómo se calcula la probabilidad de que ocurran ambos?","options":["Sumando sus probabilidades","Multiplicando sus probabilidades","Restando sus probabilidades","Dividiendo la mayor entre la menor"],"answer":1,"why":"Para sucesos independientes, la probabilidad de A y B es la de A por la de B."},
+    {"question":"¿Cuál es la media de una distribución binomial?","options":["n más p","n por p por q","n por p","Raíz de n por p"],"answer":2,"why":"La media de la binomial es n por p. La varianza es n por p por q."},
+    {"question":"En una distribución normal, ¿qué porcentaje aproximado queda a una desviación estándar de la media?","options":["50 %","95 %","99.7 %","68 %"],"answer":3,"why":"La regla empírica es 68, 95 y 99.7 por ciento para una, dos y tres desviaciones estándar."},
+    {"question":"¿Qué indica un valor z de 2?","options":["Que el dato está dos desviaciones estándar sobre la media","Que el dato es el doble de la media","Que la probabilidad es del 2 %","Que hay dos modas"],"answer":0,"why":"El valor z es el dato menos la media, dividido entre la desviación estándar."},
+    {"question":"¿Qué es la varianza?","options":["La diferencia entre el mayor y el menor","El promedio de las distancias al cuadrado respecto a la media","El valor que más se repite","La raíz cuadrada de la media"],"answer":1,"why":"La varianza mide dispersión en unidades al cuadrado; su raíz es la desviación estándar."},
+    {"question":"¿Por qué la varianza muestral se divide entre n menos 1?","options":["Porque siempre falta un dato","Para que el resultado sea entero","Para corregir el sesgo al estimar la varianza de la población","Para eliminar los valores extremos"],"answer":2,"why":"Al usar la media de la muestra se pierde un grado de libertad. Dividir entre n menos 1 lo compensa."},
+    {"question":"¿Para qué sirve el teorema de Bayes?","options":["Para ordenar los datos","Para calcular la moda","Para dibujar histogramas","Para actualizar una probabilidad con nueva información"],"answer":3,"why":"Bayes combina la probabilidad inicial con la evidencia observada y da la probabilidad a posteriori."},
+    {"question":"¿Cuál es la probabilidad de sacar un número par al lanzar un dado justo?","options":["1/2","1/3","1/6","2/3"],"answer":0,"why":"Hay tres casos favorables (2, 4 y 6) de seis posibles: tres sextos es un medio."},
+    {"question":"¿Cuál es la mediana de 3, 9, 5, 1 y 7?","options":["9","5","4","7"],"answer":1,"why":"Ordenados son 1, 3, 5, 7 y 9; el valor central es 5."},
+    {"question":"¿Qué gráfico muestra mejor la mediana, los cuartiles y los valores atípicos?","options":["El diagrama circular","El pictograma","El diagrama de caja","El gráfico de líneas"],"answer":2,"why":"La caja va del primer al tercer cuartil, la línea interior es la mediana y los puntos sueltos son atípicos."}
+  ],
+  "cards": [
+    {"front":"¿Qué es la mediana?","back":"El valor central de los datos ordenados. Con cantidad par, es el promedio de los dos centrales."},
+    {"front":"¿Qué es la moda?","back":"El valor que más se repite. Puede haber varias o ninguna."},
+    {"front":"Fórmula de permutaciones","back":"n factorial entre n menos r, factorial. Se usa cuando el orden importa."},
+    {"front":"Fórmula de combinaciones","back":"n factorial entre r factorial por n menos r, factorial. Se usa cuando el orden no importa."},
+    {"front":"Regla de Laplace","back":"Casos favorables entre casos posibles, si todos son igual de probables."},
+    {"front":"Condiciones de la binomial","back":"Número fijo de ensayos, dos resultados posibles, misma probabilidad y ensayos independientes."},
+    {"front":"¿Qué es el rango intercuartílico?","back":"El tercer cuartil menos el primero. Abarca el 50 % central de los datos."},
+    {"front":"Población y muestra","back":"La población es el conjunto completo. La muestra es la parte que se estudia."},
+    {"front":"Probabilidad condicional","back":"La probabilidad de A sabiendo que ocurrió B: la de ambos entre la de B."},
+    {"front":"Sucesos mutuamente excluyentes","back":"No pueden ocurrir a la vez. La probabilidad de uno u otro es la suma de ambas."}
+  ]
+}

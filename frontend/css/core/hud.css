@@ -81,6 +81,8 @@ body.booting .stage { pointer-events: none; }
   animation: breathe 4.5s ease-in-out infinite;
 }
 .core svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.core3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.core--3d svg { display: none; }
 
 .ring { fill: none; stroke: var(--cyan); transform-box: fill-box; transform-origin: center; }
 .ring-a { stroke-width: 1.5; stroke-opacity: 0.6; stroke-dasharray: 2 10; animation: spin 70s linear infinite; }
@@ -96,6 +98,10 @@ body.booting .stage { pointer-events: none; }
 .bar:nth-child(4) { animation-delay: -1.2s; }
 .bar:nth-child(5) { animation-delay: -1.6s; }
 
+.core.listening .ring-e { animation-duration: 7s; }
+.core.listening .core-disc { animation-duration: 1.8s; }
+.core.thinking .ring-b { animation-duration: 6s; }
+.core.thinking .ring-e { animation-duration: 3s; }
 .core.speaking::before { animation-duration: 1.2s; }
 .core.speaking .core-disc { animation-duration: 1.1s; }
 .core.speaking .bar { animation-name: talk; animation-duration: 0.55s; fill-opacity: 0.9; }

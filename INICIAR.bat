@@ -16,6 +16,14 @@ if not exist node_modules (
     exit /b 1
   )
 )
+if not exist .env (
+  if exist .env.example (
+    copy .env.example .env >nul
+    echo Se creo el archivo .env. Para activar la IA, abrelo con el Bloc de notas y pega tu clave de Anthropic.
+  )
+)
+rem El puerto se puede cambiar en el archivo .env (PORT=3100).
+if "%PORT%"=="" if exist .env for /f "tokens=2 delims== " %%p in ('findstr /b /i "PORT=" .env') do set PORT=%%p
 if "%PORT%"=="" set PORT=3000
 start "" cmd /c "timeout /t 2 >nul & start http://localhost:%PORT%"
 node backend\server.js

@@ -14,9 +14,9 @@ function capabilities() {
   const media = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   return [
     ['Voz de JONY (síntesis)', 'speechSynthesis' in window],
-    ['Escucha por voz (Fase 2)', 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window],
-    ['Micrófono (Fase 2)', media],
-    ['Cámara (Fase 7)', media],
+    ['Escucha por voz', 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window],
+    ['Micrófono', media],
+    ['Cámara', media],
     ['Sonidos', Boolean(window.AudioContext || window.webkitAudioContext)],
     ['Almacenamiento local', (() => { try { return Boolean(window.localStorage); } catch { return false; } })()],
   ];
@@ -37,7 +37,7 @@ function render() {
     ])
   );
 
-  const table = el('div', { class: 'table-wrap' }, el('table', { class: 'diag' }, [
+  const table = el('div', { class: 'table-wrap', attrs: { tabindex: 0, role: 'region', 'aria-label': 'Componentes' } }, el('table', { class: 'diag' }, [
     el('thead', {}, el('tr', {}, ['Componente', 'Archivo', 'Estado', 'Tiempo', 'Detalle'].map((h) => el('th', { attrs: { scope: 'col' }, text: h })))),
     el('tbody', {}, rows),
   ]));
@@ -76,7 +76,8 @@ function render() {
   if (hadFocus) recheck.focus({ preventScroll: true });
 }
 
-function open() {
+function open(data) {
+  const called = Boolean(data && data.called);
   panels.open('panel-diag');
   render();
   if (unsubscribe) unsubscribe();
@@ -85,7 +86,7 @@ function open() {
   const failed = summary.filter((i) => i.status === 'error');
   say(failed.length
     ? 'Hay ' + failed.length + ' componente' + (failed.length > 1 ? 's' : '') + ' con fallos. El detalle está en pantalla.'
-    : 'Todo funciona correctamente.');
+    : 'Todo funciona correctamente.', { called });
 }
 
 export function init() {

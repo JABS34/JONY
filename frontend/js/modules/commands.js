@@ -1,21 +1,11 @@
-// Comandos de texto locales (Fase 1). En la Fase 2 se podran decir por voz con las mismas reglas.
+// Ordenes basicas de JONY. Se registran en el registro central (core/intents.js):
+// el campo de texto y la voz comparten exactamente estas reglas.
 import { byId } from '../core/dom.js';
-import { say, echoUser, sayComingSoon, openModule } from '../core/assistant.js';
+import { CONFIG } from '../core/config.js';
+import { say, openModule, lastJonyMessage } from '../core/assistant.js';
+import { registerIntent, dispatch } from '../core/intents.js';
 import * as sound from '../core/sound.js';
 import * as panels from '../core/panels.js';
-import { CONFIG } from '../core/config.js';
-
-const MAX_LENGTH = 200;
-
-function normalize(text) {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 function fmt(options) {
   try {
@@ -25,44 +15,99 @@ function fmt(options) {
   }
 }
 
-// El orden importa: las reglas mas especificas van primero.
-const INTENTS = [
-  { re: /\b(ayuda|que puedes|comandos|opciones)\b/, run: () => say('Puedes decirme: "ver portafolio", "estado del sistema", "qué hora es", "qué día es", "silencio" o "activar voz". Pronto: agenda, estudio y conversación con IA.') },
-  { re: /\b(activar|activa|encender|enciende|con) (el )?(sonido|voz)\b|\bunmute\b/, run: () => { sound.setMuted(false); sound.play('ping'); return say('Voz y sonidos activados.'); } },
-  { re: /\b(silencio|silenciar|callate|mute|sin voz|sin sonido)\b/, run: () => { sound.setMuted(true); return say('Voz y sonidos silenciados.', { voice: false }); } },
-  { re: /\b(hora)\b/, run: () => say('Son las ' + fmt({ hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()) + '.') },
-  { re: /\b(fecha|que dia|dia es|dia estamos)\b/, run: () => say('Hoy es ' + fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()) + '.') },
-  { re: /\b(portafolio|portfolio|proyectos?|certificados?|curriculum|cv|habilidades)\b/, run: () => openModule('open-portfolio') },
-  { re: /\b(diagnostico|estado|sistema|errores|modulos)\b/, run: () => openModule('open-diagnostics') },
-  { re: /\b(cerrar|volver|inicio|atras)\b/, run: () => { panels.close(); return say('Listo, volvemos al inicio.'); } },
-  { re: /\b(tareas?|agenda|recordatorios?|calendario|habitos?)\b/, run: () => sayComingSoon('La agenda y los recordatorios', 4) },
-  { re: /\b(estudi\w*|quiz|flashcards?|resumen|resumir|estadistica)\b/, run: () => sayComingSoon('El modo estudio', 5) },
-  { re: /\b(codigo|programar|programa|diagrama|documento|informe)\b/, run: () => sayComingSoon('El trabajo con código y documentos', 6) },
-  { re: /\b(conversar|charlar|hablar|pregunta)\b/, run: () => sayComingSoon('La conversación con IA', 3) },
-  { re: /^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|jony|que tal)\b/, run: () => say('Hola, ' + CONFIG.userName + '. ¿En qué te ayudo?') },
-];
-
-export async function handle(raw) {
-  const text = String(raw).trim().slice(0, MAX_LENGTH);
-  if (!text) return;
-  echoUser(text);
-  sound.play('ping');
-  const clean = normalize(text);
-  const intent = INTENTS.find((i) => i.re.test(clean));
-  if (!intent) {
-    sound.play('error');
-    return say('Todavía no entiendo eso. Escribe "ayuda" para ver lo que puedo hacer. Con la IA de la Fase 3 podré conversar de verdad.');
-  }
-  return intent.run();
-}
+const OPEN = '(abre|abrir|abreme|muestra|muestrame|mostrar|ver|veo|quiero ver|enseñame|ensename|ve a|ir a|llevame a)';
 
 export function init() {
+  // --- Navegacion ---
+  registerIntent({
+    id: 'open-help', maxWords: 5, group: 'Navegación', title: 'Ver la lista de comandos', priority: 20,
+    patterns: [/\b(ayuda|ayudame|comandos|que puedes hacer|que sabes hacer|que haces|opciones|que te puedo decir)\b/],
+    examples: ['Ayuda', 'Qué puedes hacer', 'Lista de comandos'],
+    run: ({ called }) => openModule('open-help', { called }),
+  });
+  registerIntent({
+    id: 'open-portfolio', maxWords: 7, group: 'Navegación', title: 'Abrir el portafolio', priority: 10,
+    patterns: [/\b(portafolio|portfolio|proyectos?|certificados?|curriculum|cv|habilidades)\b/],
+    examples: ['Ver portafolio', 'Muéstrame mis proyectos', 'Abre mi currículum'],
+    run: ({ called }) => openModule('open-portfolio', { called }),
+  });
+  registerIntent({
+    id: 'open-diagnostics', maxWords: 7, group: 'Navegación', title: 'Abrir el diagnóstico', priority: 10,
+    patterns: [/\b(diagnostico|errores|modulos)\b/, /\bestado\b/, /\bsistema\b/, new RegExp('\\b' + OPEN + '\\b.*\\bsistema\\b')],
+    examples: ['Estado del sistema', 'Abre el diagnóstico'],
+    run: ({ called }) => openModule('open-diagnostics', { called }),
+  });
+  registerIntent({
+    id: 'close-panel', maxWords: 4, group: 'Navegación', title: 'Cerrar el panel abierto', priority: 8,
+    patterns: [/\b(cerrar|cierra|cierralo|volver|vuelve|inicio|atras|regresa|regresar)\b/],
+    examples: ['Cerrar', 'Volver al inicio'],
+    run: ({ called }) => { panels.close(); return say('Listo, volvemos al inicio.', { called }); },
+  });
+
+  // --- Sonido y voz de JONY ---
+  registerIntent({
+    id: 'voice-on', maxWords: 6, group: 'Sistema', title: 'Activar voz y sonidos', priority: 6,
+    patterns: [/\b(activa|activar|enciende|encender|prende|prender|con) (el |la |los )?(sonido|sonidos|voz)\b/, /\bunmute\b/],
+    examples: ['Activar voz', 'Activa el sonido'],
+    run: ({ called }) => { sound.setMuted(false); sound.play('ping'); return say('Voz y sonidos activados.', { called }); },
+  });
+  registerIntent({
+    id: 'voice-off', maxWords: 6, group: 'Sistema', title: 'Silenciar a JONY', priority: 5,
+    patterns: [/\b(silencio|silenciar|silenciate|callate|mute|sin voz|sin sonido|sin sonidos)\b/],
+    examples: ['Silencio', 'Cállate', 'Sin sonido'],
+    run: () => { sound.setMuted(true); return say('Voz y sonidos silenciados.', { voice: false }); },
+  });
+  registerIntent({
+    id: 'repeat', maxWords: 5, group: 'Sistema', title: 'Repetir lo último que dije', priority: 5,
+    patterns: [/\b(repite|repitelo|repetir|dilo de nuevo|dilo otra vez|otra vez)\b/],
+    examples: ['Repite eso', 'Dilo otra vez'],
+    run: ({ called }) => {
+      const last = lastJonyMessage();
+      return say(last || 'Todavía no he dicho nada que repetir.', { called });
+    },
+  });
+
+  // --- Informacion ---
+  registerIntent({
+    id: 'time', maxWords: 6, group: 'Información', title: 'Decir la hora', priority: 4,
+    patterns: [/\bhora\b/],
+    examples: ['Qué hora es'],
+    run: ({ called }) => say('Son las ' + fmt({ hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()) + '.', { called }),
+  });
+  registerIntent({
+    id: 'date', maxWords: 6, group: 'Información', title: 'Decir la fecha', priority: 4,
+    patterns: [/\b(fecha|que dia|dia es|dia estamos)\b/],
+    examples: ['Qué día es hoy', 'Qué fecha es'],
+    run: ({ called }) => say('Hoy es ' + fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()) + '.', { called }),
+  });
+
+  // --- Conversacion basica ---
+  registerIntent({
+    id: 'who', maxWords: 5, group: 'Conversación', title: 'Presentarse', priority: 3,
+    patterns: [/\bquien eres\b/, /\bcomo te llamas\b/, /\bque eres\b/],
+    examples: ['Quién eres', 'Cómo te llamas'],
+    run: ({ called }) => say('Soy ' + CONFIG.assistantName + ', tu asistente personal. Voy creciendo por fases y ya puedo escucharte.', { called }),
+  });
+  registerIntent({
+    id: 'thanks', maxWords: 5, group: 'Conversación', title: 'Agradecer', priority: 3,
+    patterns: [/\b(gracias|muchas gracias|te lo agradezco)\b/],
+    examples: ['Gracias'],
+    run: ({ called }) => say('A la orden, ' + CONFIG.userName + '.', { called }),
+  });
+  registerIntent({
+    id: 'greet', maxWords: 4, group: 'Conversación', title: 'Saludar', priority: 1,
+    patterns: [/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|jony|que tal)\b/],
+    examples: ['Hola', 'Buenas tardes'],
+    run: ({ called }) => say('Hola, ' + CONFIG.userName + '. ¿En qué te ayudo?', { called }),
+  });
+
+  // --- Campo de texto ---
   const form = byId('cmd-form');
   const input = byId('cmd-input');
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const value = input.value;
     input.value = '';
-    Promise.resolve(handle(value)).catch(() => say('Algo salió mal con ese comando.'));
+    dispatch(value, { source: 'text' }).catch(() => say('Algo salió mal con ese comando.'));
   });
 }

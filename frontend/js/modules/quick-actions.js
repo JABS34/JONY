@@ -1,22 +1,26 @@
 // Botones rapidos: "¿que quieres hacer hoy?"
 import { byId, el } from '../core/dom.js';
-import { say, sayComingSoon, openModule } from '../core/assistant.js';
+import { say, openModule } from '../core/assistant.js';
 import * as sound from '../core/sound.js';
 
 const ACTIONS = [
-  { label: 'Ver mi portafolio', hint: 'Proyectos, habilidades y certificados', phase: null, run: () => openModule('open-portfolio') },
-  { label: 'Estado del sistema', hint: 'Módulos, servidor y errores', phase: null, run: () => openModule('open-diagnostics') },
-  { label: 'Organizar mi día', hint: 'Tareas, agenda y recordatorios', phase: 4, run: () => sayComingSoon('Organizar tu día', 4) },
-  { label: 'Estudiar', hint: 'Resúmenes, quizzes y flashcards', phase: 5, run: () => sayComingSoon('El modo estudio', 5) },
-  { label: 'Trabajar en un proyecto', hint: 'Código, diagramas y documentos', phase: 6, run: () => sayComingSoon('El trabajo con código y documentos', 6) },
-  { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', phase: 3, run: () => sayComingSoon('La conversación con IA', 3) },
+  { label: 'Ver mi portafolio', hint: 'Proyectos, habilidades y certificados', run: () => openModule('open-portfolio') },
+  { label: 'Hablarle por voz', hint: 'Activa el micrófono y di «Oye JONY»', run: () => openModule('mic-toggle') },
+  { label: 'Estado del sistema', hint: 'Módulos, servidor y errores', run: () => openModule('open-diagnostics') },
+  { label: 'Organizar mi día', hint: 'Tareas, recordatorios, hábitos y calendario', run: () => openModule('open-planner') },
+  { label: 'Buscar en mis cosas', hint: 'Tareas, notas, hábitos y portafolio', run: () => openModule('open-search') },
+  { label: 'Estudiar', hint: 'Quizzes, tarjetas, resúmenes y estadística', run: () => openModule('open-study') },
+  { label: 'Trabajar en documentos', hint: 'Resumir PDF y Word, dictar y tareas ULEAM', run: () => openModule('open-docs') },
+  { label: 'Programar', hint: 'Explicar, corregir código y hacer diagramas', run: () => openModule('open-code') },
+  { label: 'Usar las herramientas', hint: 'Pomodoro, calculadora, conversor y respaldo', run: () => openModule('open-tools') },
+  { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', run: () => openModule('start-chat') },
 ];
 
 export function init() {
   const list = byId('quick-list');
   list.replaceChildren();
   for (const action of ACTIONS) {
-    const tag = el('span', { class: 'action-tag' + (action.phase ? '' : ' ready'), text: action.phase ? 'Fase ' + action.phase : 'Listo' });
+    const tag = el('span', { class: 'action-tag ready', text: 'Listo' });
     const button = el(
       'button',
       {

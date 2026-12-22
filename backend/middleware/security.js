@@ -19,16 +19,37 @@ function hostGuard(req, res, next) {
   next();
 }
 
+const isApi = (req) => req.path === '/api' || req.path.startsWith('/api/');
+
+// La pagina solo se lee (GET/HEAD). Las escrituras solo existen dentro de /api.
 function methodGuard(req, res, next) {
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.set('Allow', 'GET, HEAD');
-    return res.status(405).type('text/plain').send('Metodo no permitido');
+  const m = req.method;
+  if (m === 'GET' || m === 'HEAD') return next();
+  if (isApi(req) && (m === 'POST' || m === 'PUT' || m === 'DELETE')) return next();
+  res.set('Allow', 'GET, HEAD');
+  return res.status(405).type('text/plain').send('Metodo no permitido');
+}
+
+// Proteccion CSRF: una pagina ajena no puede escribir en tu servidor local ni gastar tu clave de IA.
+// Toda escritura debe traer Origin igual a este mismo sitio (host y puerto) y cuerpo JSON.
+function writeGuard(req, res, next) {
+  if (!isApi(req) || req.method === 'GET' || req.method === 'HEAD') return next();
+  const deny = () => res.status(403).json({ error: 'Origen no permitido.' });
+  const origin = req.headers.origin;
+  if (typeof origin !== 'string') return deny();
+  let same = false;
+  try { same = new URL(origin).host === req.headers.host; } catch { /* Origin: null u otro invalido */ }
+  if (!same) return deny();
+  const site = req.headers['sec-fetch-site'];
+  if (site && site !== 'same-origin' && site !== 'none') return deny();
+  if ((req.method === 'POST' || req.method === 'PUT') && req.is('application/json') === false) {
+    return res.status(415).json({ error: 'Se esperaba application/json.' });
   }
-  next();
+  return next();
 }
 
 function permissionsPolicy(req, res, next) {
-  // Micro y camara quedan reservados para las fases de voz y gestos (solo este sitio).
+  // Micro y camara quedan reservados para las funciones de voz y gestos (solo este sitio).
   res.setHeader(
     'Permissions-Policy',
     'microphone=(self), camera=(self), geolocation=(), payment=(), usb=(), serial=()'
@@ -63,6 +84,7 @@ function applySecurity(app) {
   );
   app.use(permissionsPolicy);
   app.use(methodGuard);
+  app.use(writeGuard);
   app.use(
     '/api',
     rateLimit({
