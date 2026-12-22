@@ -67,6 +67,7 @@ module.exports = Object.freeze({
   DATA_DIR: path.join(__dirname, 'data'),
   MEMORY_FILE: path.join(__dirname, 'data', 'memory.json'),
   PLANNER_FILE: path.join(__dirname, 'data', 'planner.json'),
+  STUDY_FILE: path.join(__dirname, 'data', 'study.json'),
   PORT: parsePort(process.env.PORT),
   // 127.0.0.1 = solo tu computadora. Cambia HOST solo si sabes lo que haces.
   HOST: process.env.HOST || '127.0.0.1',

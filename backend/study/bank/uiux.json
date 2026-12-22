@@ -1,0 +1,31 @@
+{
+  "quiz": [
+    {"question":"¿Cuál es la diferencia entre UI y UX?","options":["UI es la interfaz visual; UX es toda la experiencia de uso","UI es para móviles y UX para computadoras","UX es solo elegir los colores","No hay diferencia"],"answer":0,"why":"La interfaz es lo que ves y tocas. La experiencia incluye qué tan fácil, útil y agradable resulta todo el proceso."},
+    {"question":"¿Qué dice la ley de Fitts?","options":["Las personas recuerdan mejor el primer elemento","Un objetivo grande y cercano se alcanza más rápido","Los usuarios prefieren sitios parecidos a los que ya conocen","Más opciones aceleran la decisión"],"answer":1,"why":"El tiempo para alcanzar un objetivo depende de su tamaño y de su distancia. Por eso los botones importantes son grandes."},
+    {"question":"¿Qué dice la ley de Hick?","options":["A más color, más ventas","A más texto, más confianza","A más opciones, más tiempo para decidir","A más pantallas, menos errores"],"answer":2,"why":"El tiempo de decisión crece con la cantidad y complejidad de las opciones. Conviene simplificar los menús."},
+    {"question":"¿Qué contraste mínimo pide WCAG AA para texto normal?","options":["2 a 1","3 a 1","7 a 1","4.5 a 1"],"answer":3,"why":"AA pide 4.5 a 1 en texto normal y 3 a 1 en texto grande. El nivel AAA pide 7 a 1."},
+    {"question":"¿Qué es un wireframe?","options":["Un esquema simple de la estructura de una pantalla","La versión final programada","Una paleta de colores","Una encuesta a usuarios"],"answer":0,"why":"El wireframe muestra dónde va cada cosa sin detalles visuales, para discutir la estructura pronto y barato."},
+    {"question":"¿Quién propuso las 10 heurísticas de usabilidad más conocidas?","options":["Alan Turing","Jakob Nielsen","Tim Berners-Lee","Grace Hopper"],"answer":1,"why":"Jakob Nielsen publicó en los años noventa sus diez principios generales de usabilidad."},
+    {"question":"¿Para qué sirve el texto alternativo de una imagen?","options":["Para que la imagen pese menos","Para cambiarle el color","Para describirla a quien usa un lector de pantalla","Para evitar que la copien"],"answer":2,"why":"El atributo alt da el contenido de la imagen a personas ciegas y también se muestra si la imagen no carga."},
+    {"question":"En las leyes de la Gestalt, ¿qué dice la proximidad?","options":["Los elementos del mismo color son iguales","El ojo completa las figuras abiertas","Lo grande siempre es más importante","Los elementos cercanos se perciben como un grupo"],"answer":3,"why":"Separar o acercar elementos comunica qué va junto, sin necesidad de líneas ni cajas."},
+    {"question":"¿Qué es una persona en diseño UX?","options":["Un perfil ficticio basado en datos de usuarios reales","El diseñador principal","El cliente que paga el proyecto","Un usuario que se queja"],"answer":0,"why":"La persona resume objetivos, necesidades y frustraciones de un tipo de usuario para tomar mejores decisiones."},
+    {"question":"¿Qué mide una prueba de usabilidad?","options":["La velocidad del servidor","Si las personas logran completar tareas con el producto","Cuánto costó el diseño","La cantidad de líneas de código"],"answer":1,"why":"Se observa a personas reales intentando tareas concretas para descubrir dónde se traban."},
+    {"question":"¿Qué es el diseño responsivo?","options":["Un diseño que responde preguntas","Un diseño con muchas animaciones","Un diseño que se adapta a distintos tamaños de pantalla","Un diseño solo para celulares"],"answer":2,"why":"Con cuadrículas flexibles y consultas de medios, la misma página funciona en celular, tableta y escritorio."},
+    {"question":"¿Qué es mejor para avisar de un error en un formulario?","options":["Solo pintar el borde de rojo","Borrar todo el formulario","Un código como error 0x12","Un mensaje claro junto al campo, con cómo corregirlo"],"answer":3,"why":"Depender solo del color excluye a personas con daltonismo. El mensaje debe decir qué pasó y cómo arreglarlo."},
+    {"question":"¿Qué es un sistema de diseño?","options":["Un conjunto de componentes, estilos y reglas reutilizables","El programa donde se dibuja","La computadora del diseñador","El plano de los servidores"],"answer":0,"why":"Un sistema de diseño da coherencia y acelera el trabajo entre diseño y desarrollo."},
+    {"question":"¿Qué compara una prueba A/B?","options":["Dos diseñadores","Dos versiones para ver cuál funciona mejor con usuarios reales","Dos navegadores","Dos lenguajes de programación"],"answer":1,"why":"Se muestra cada versión a un grupo distinto y se compara una métrica, como cuántos completan la compra."},
+    {"question":"¿Qué ventaja da un prototipo?","options":["Reemplaza a los usuarios","Elimina la necesidad de investigar","Probar ideas antes de programarlas","Hace el sistema más rápido"],"answer":2,"why":"Corregir un prototipo cuesta mucho menos que corregir un producto ya programado."}
+  ],
+  "cards": [
+    {"front":"¿Qué es la jerarquía visual?","back":"Ordenar los elementos por tamaño, color y posición para guiar la mirada hacia lo importante."},
+    {"front":"Etapas del pensamiento de diseño","back":"Empatizar, definir, idear, prototipar y probar."},
+    {"front":"¿Qué es la affordance?","back":"La pista que da un objeto sobre cómo se usa: un botón con relieve invita a presionarlo."},
+    {"front":"¿Qué es la arquitectura de información?","back":"La forma de organizar y etiquetar el contenido para que se encuentre con facilidad."},
+    {"front":"¿Qué es un mapa de recorrido del usuario?","back":"Un diagrama con los pasos, emociones y problemas de una persona al usar un servicio."},
+    {"front":"Ley de Jakob","back":"Los usuarios pasan casi todo su tiempo en otros sitios y esperan que el tuyo funcione igual."},
+    {"front":"¿Qué es la carga cognitiva?","back":"El esfuerzo mental que exige una interfaz. Mientras menos haya que pensar, mejor."},
+    {"front":"¿Qué son las microinteracciones?","back":"Pequeñas respuestas de la interfaz, como la animación al dar me gusta, que confirman una acción."},
+    {"front":"¿Qué es la accesibilidad web?","back":"Que personas con distintas capacidades puedan percibir, entender y usar un sitio."},
+    {"front":"¿Qué es el espacio en blanco?","back":"El espacio vacío entre elementos. Da orden, mejora la lectura y destaca lo importante."}
+  ]
+}

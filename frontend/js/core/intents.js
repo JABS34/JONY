@@ -4,6 +4,9 @@
 import { echoUser, say } from './assistant.js';
 import { logError } from './registry.js';
 import * as sound from './sound.js';
+import { normalize } from './text.js';
+
+export { normalize };
 
 const MAX_LENGTH = 200;
 const intents = [];
@@ -13,16 +16,6 @@ let fallback = null;
 // Lo que pasa cuando ninguna orden coincide (la IA se registra aqui en la Fase 3).
 export function setFallback(fn) {
   fallback = typeof fn === 'function' ? fn : null;
-}
-
-export function normalize(text) {
-  return String(text)
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
 }
 
 export function registerIntent(def) {
@@ -44,7 +37,8 @@ export function registerIntent(def) {
     priority: Number(def.priority) || 0,
     // maxWords: una orden corta es una orden; una frase larga suele ser una pregunta para la IA.
     maxWords: Number.isFinite(def.maxWords) ? def.maxWords : Infinity,
-    // when(clean, source): permite activar la orden solo en ciertos momentos (por ejemplo, una confirmacion pendiente).
+    // when(clean, original): permite activar la orden solo en ciertos momentos (por ejemplo, una confirmacion pendiente)
+    // o decidir con el texto original, que conserva comas, puntos y porcentajes.
     when: typeof def.when === 'function' ? def.when : null,
     run: def.run,
   });
@@ -57,7 +51,7 @@ export function matchIntent(text) {
   const words = clean.split(' ').length;
   for (const intent of intents) {
     if (words > intent.maxWords) continue;
-    if (intent.when && !intent.when(clean)) continue;
+    if (intent.when && !intent.when(clean, String(text))) continue;
     for (const re of intent.patterns) {
       const match = re.exec(clean);
       if (match) return { intent, match, clean };

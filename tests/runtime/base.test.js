@@ -7,6 +7,7 @@ const r = makeReporter('runtime/base');
 async function scenario({ tag, serverUp }) {
   const p = await openPage({ reduced: true, serverUp });
   const { d, w } = p;
+  const esc = () => d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   r.ok(tag + ': arranca', w.__JONY_READY__ === true, 'no arranco en 15s');
   r.ok(tag + ': boot removido y sin pantalla de error', !d.getElementById('boot') && d.getElementById('fatal').hidden);
   r.ok(tag + ': 8 botones rapidos', d.querySelectorAll('#quick-list button').length === 8, d.querySelectorAll('#quick-list button').length);
@@ -23,9 +24,10 @@ async function scenario({ tag, serverUp }) {
   r.ok(tag + ': entrada hostil no crea HTML', d.querySelectorAll('#user-line img').length === 0 && d.getElementById('user-line').textContent.includes('<img'));
   r.ok(tag + ': comando desconocido', (serverUp ? /Todavía no entiendo/ : /No pude consultar el estado de la IA/).test(p.say()), p.say());
   p.type('quiero estudiar'); await sleep(60);
-  r.ok(tag + ': fase futura', /Fase 5/.test(p.say()), p.say());
+  r.ok(tag + ': «quiero estudiar» abre el panel de estudio', !p.byId('panel-study').hidden && /Modo estudio: practicar/.test(p.say()), p.say());
+  esc();
   p.type('repite eso'); await sleep(60);
-  r.ok(tag + ': repite lo ultimo que dijo JONY', /Fase 5/.test(p.say()), p.say());
+  r.ok(tag + ': repite lo ultimo que dijo JONY', /Modo estudio/.test(p.say()), p.say());
 
   p.type('ver portafolio'); await sleep(serverUp ? 600 : 300);
   const pf = d.getElementById('panel-portfolio');
@@ -44,7 +46,7 @@ async function scenario({ tag, serverUp }) {
   d.getElementById('btn-diag').click(); await sleep(200);
   r.ok(tag + ': diagnostico abre', !d.getElementById('panel-diag').hidden);
   const rows = [...d.querySelectorAll('#diag-body tbody tr')].map((x) => x.textContent);
-  r.ok(tag + ': diagnostico lista 26 componentes', rows.length === 26, rows.length);
+  r.ok(tag + ': diagnostico lista 31 componentes', rows.length === 31, rows.length);
   const warns = rows.filter((x) => x.includes('Aviso')).length;
   r.ok(tag + ': 4 avisos esperados (sonido, particulas, nucleo 3D, IA sin clave)', warns === 4, warns);
   r.ok(tag + ': diagnostico nombra archivos', d.getElementById('diag-body').textContent.includes('frontend/js/core/core3d.js'));

@@ -18,6 +18,12 @@ function request(port, path, { method = 'GET', host } = {}) {
   });
 }
 
+// Nunca se toca backend/data: cada almacen usa un archivo temporal.
+function tempFiles() {
+  const file = (name) => path.join(os.tmpdir(), 'jony-smoke-' + process.pid + '-' + name + '.json');
+  return { memoryFile: file('memory'), plannerFile: file('planner'), studyFile: file('study') };
+}
+
 const failures = [];
 let count = 0;
 function expect(name, cond, extra = '') {
@@ -26,7 +32,7 @@ function expect(name, cond, extra = '') {
 }
 
 (async () => {
-  const server = createApp({ memoryFile: path.join(os.tmpdir(), 'jony-smoke-' + process.pid + '.json'), ai: { apiKey: '' } }).listen(0, '127.0.0.1');
+  const server = createApp({ ...tempFiles(), ai: { apiKey: '' } }).listen(0, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
   const { port } = server.address();
   try {
@@ -49,7 +55,7 @@ function expect(name, cond, extra = '') {
     expect('portfolio 200', pf.status === 200, pf.status);
     expect('portfolio tiene listas', Array.isArray(pfJson.skills) && Array.isArray(pfJson.projects));
 
-    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/core/core3d.js', '/js/voice/voice-controller.js', '/js/voice/wake.js', '/js/modules/help.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css', '/css/voice/voice.css']) {
+    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/core/core3d.js', '/js/voice/voice-controller.js', '/js/voice/wake.js', '/js/modules/help.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css', '/css/voice/voice.css', '/js/study/study-panel.js', '/css/study/study.css']) {
       const r = await request(port, p);
       expect('estatico ' + p, r.status === 200, r.status);
     }

@@ -9,7 +9,7 @@ const ACTIONS = [
   { label: 'Estado del sistema', hint: 'Módulos, servidor y errores', phase: null, run: () => openModule('open-diagnostics') },
   { label: 'Organizar mi día', hint: 'Tareas, recordatorios, hábitos y calendario', phase: null, run: () => openModule('open-planner') },
   { label: 'Buscar en mis cosas', hint: 'Tareas, notas, hábitos y portafolio', phase: null, run: () => openModule('open-search') },
-  { label: 'Estudiar', hint: 'Resúmenes, quizzes y flashcards', phase: 5, run: () => sayComingSoon('El modo estudio', 5) },
+  { label: 'Estudiar', hint: 'Quizzes, tarjetas, resúmenes y estadística', phase: null, run: () => openModule('open-study') },
   { label: 'Trabajar en un proyecto', hint: 'Código, diagramas y documentos', phase: 6, run: () => sayComingSoon('El trabajo con código y documentos', 6) },
   { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', phase: null, run: () => openModule('start-chat') },
 ];

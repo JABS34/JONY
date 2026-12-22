@@ -11,6 +11,7 @@ const MESSAGES = {
   network: 'No pude conectarme a la IA. Revisa tu conexión a internet.',
   timeout: 'La IA tardó demasiado en responder. Intenta de nuevo.',
   empty: 'La IA no devolvió ninguna respuesta. Intenta reformular la pregunta.',
+  format: 'La IA respondió con un formato que no pude usar. Intenta de nuevo.',
   bad_request: 'La IA rechazó la petición.',
   busy: 'Ya hay demasiadas conversaciones en curso. Espera un momento.',
   aborted: 'Petición cancelada.',

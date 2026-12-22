@@ -51,11 +51,13 @@ function tempMemoryFile() {
 
 // planner: datos iniciales de la agenda (objeto) para la prueba. Siempre se usa un archivo temporal:
 // las pruebas nunca tocan backend/data/planner.json.
-async function openPage({ reduced = true, serverUp = true, recognition = true, speechSupport = true, preset = {}, ai = { apiKey: '' }, memoryFile, planner } = {}) {
+async function openPage({ reduced = true, serverUp = true, recognition = true, speechSupport = true, preset = {}, ai = { apiKey: '' }, memoryFile, planner, study } = {}) {
   const file = memoryFile || tempMemoryFile();
   const plannerFile = tempMemoryFile().replace('.json', '-planner.json');
   if (planner) fs.writeFileSync(plannerFile, JSON.stringify(planner));
-  const app = createApp({ ai, memoryFile: file, plannerFile });
+  const studyFile = plannerFile.replace('-planner', '-study');
+  if (study) fs.writeFileSync(studyFile, JSON.stringify(study));
+  const app = createApp({ ai, memoryFile: file, plannerFile, studyFile });
   const server = app.listen(0, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
   const base = 'http://localhost:' + server.address().port + '/';
@@ -104,6 +106,7 @@ async function openPage({ reduced = true, serverUp = true, recognition = true, s
     w, d: w.document, errors, synth, spoken, base, app, memoryFile: file, plannerFile,
     store: () => app.locals.store,
     planner: () => app.locals.planner,
+    study: () => app.locals.study,
     recognizers: () => FakeRecognition.all,
     activeRecognizer: () => FakeRecognition.all.filter((r) => r.active).pop(),
     say: () => w.document.getElementById('jony-line').textContent,
@@ -113,7 +116,7 @@ async function openPage({ reduced = true, serverUp = true, recognition = true, s
       d.getElementById('cmd-input').value = text;
       d.getElementById('cmd-form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
     },
-    close: async () => { w.close(); await new Promise((r) => server.close(r)); fs.rmSync(file, { force: true }); fs.rmSync(plannerFile, { force: true }); },
+    close: async () => { w.close(); await new Promise((r) => server.close(r)); fs.rmSync(file, { force: true }); fs.rmSync(plannerFile, { force: true }); fs.rmSync(studyFile, { force: true }); },
   };
 }
 

@@ -9,3 +9,9 @@ backend/data/memory.da*.json
 backend/data/planner.json
 backend/data/planner.*.tmp
 backend/data/planner.da*.json
+
+backend/data/study.json
+backend/data/study.*.tmp
+backend/data/study.da*.json
+
+JONY-fase*.zip

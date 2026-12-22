@@ -1,7 +1,7 @@
 {
   "name": "jony",
-  "version": "4.0.0",
-  "description": "JONY - asistente web estilo JARVIS (Fase 4: agenda con tareas, recordatorios con alarma, habitos, calendario, resumen del dia y buscador)",
+  "version": "5.0.0",
+  "description": "JONY - asistente web estilo JARVIS (Fase 5: modo estudio con quiz, tarjetas, resumenes, tiempo de estudio y estadistica paso a paso)",
   "private": true,
   "main": "backend/server.js",
   "scripts": {

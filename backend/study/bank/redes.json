@@ -1,0 +1,31 @@
+{
+  "quiz": [
+    {"question":"¿Cuántas capas tiene el modelo OSI?","options":["Siete","Cuatro","Cinco","Seis"],"answer":0,"why":"El modelo OSI define siete capas: física, enlace, red, transporte, sesión, presentación y aplicación."},
+    {"question":"¿En qué capa del modelo OSI trabaja un router?","options":["En la capa de enlace","En la capa de red","En la capa de transporte","En la capa física"],"answer":1,"why":"El router decide el camino de los paquetes usando direcciones IP, y eso pertenece a la capa 3, la de red."},
+    {"question":"¿Qué protocolo traduce nombres de dominio a direcciones IP?","options":["DHCP","FTP","DNS","ARP"],"answer":2,"why":"DNS es el sistema de nombres de dominio: convierte un nombre como uleam.edu.ec en una dirección IP."},
+    {"question":"¿Cuántos hosts utilizables tiene una subred /24 en IPv4?","options":["256","255","128","254"],"answer":3,"why":"Quedan 8 bits para hosts: 256 direcciones menos la de red y la de difusión son 254."},
+    {"question":"¿Cuál es la principal diferencia entre TCP y UDP?","options":["TCP confirma la entrega y ordena los datos; UDP no","UDP cifra los datos; TCP no","TCP solo funciona en redes locales","UDP necesita establecer conexión; TCP no"],"answer":0,"why":"TCP está orientado a conexión y retransmite lo perdido. UDP envía sin confirmar, por eso es más ligero."},
+    {"question":"¿Qué puerto usa HTTPS por defecto?","options":["80","443","22","21"],"answer":1,"why":"HTTPS usa el puerto 443. El 80 es HTTP, el 22 es SSH y el 21 es FTP."},
+    {"question":"¿Qué hace el protocolo DHCP?","options":["Cifra el tráfico web","Traduce nombres a direcciones IP","Asigna direcciones IP automáticamente","Encuentra la ruta más corta entre routers"],"answer":2,"why":"DHCP entrega a cada equipo su dirección IP, máscara, puerta de enlace y servidores DNS."},
+    {"question":"¿Qué dispositivo reenvía tramas usando direcciones MAC?","options":["El router","El módem","El repetidor","El switch"],"answer":3,"why":"El switch aprende qué dirección MAC está en cada puerto y envía la trama solo por el puerto correcto."},
+    {"question":"¿Qué protocolo averigua la dirección MAC que corresponde a una dirección IPv4?","options":["ARP","DNS","ICMP","SMTP"],"answer":0,"why":"ARP pregunta en la red local quién tiene esa dirección IP y recibe como respuesta la dirección MAC."},
+    {"question":"¿Cuántos bits tiene una dirección IPv6?","options":["32 bits","128 bits","64 bits","48 bits"],"answer":1,"why":"IPv6 usa 128 bits, frente a los 32 de IPv4. Los 48 bits corresponden a una dirección MAC."},
+    {"question":"¿Cuál de estas direcciones IPv4 es privada?","options":["8.8.8.8","172.40.0.1","192.168.1.10","200.10.20.30"],"answer":2,"why":"Los rangos privados son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. La 172.40.0.1 queda fuera del segundo rango."},
+    {"question":"¿Qué protocolo usa el comando ping?","options":["TCP","UDP","SNMP","ICMP"],"answer":3,"why":"Ping envía mensajes de eco ICMP y mide cuánto tarda la respuesta."},
+    {"question":"¿Para qué sirve una VLAN?","options":["Para dividir una red física en varias redes lógicas","Para aumentar la potencia del wifi","Para cifrar los correos","Para asignar nombres de dominio"],"answer":0,"why":"Una VLAN separa el tráfico de grupos de equipos aunque compartan el mismo switch."},
+    {"question":"¿Qué técnica permite que varios equipos con IP privada salgan a internet con una sola IP pública?","options":["VPN","NAT","QoS","STP"],"answer":1,"why":"NAT traduce las direcciones privadas a la pública y usa los puertos para distinguir cada conexión."},
+    {"question":"¿Cuál es la máscara decimal de una red /26?","options":["255.255.255.128","255.255.255.224","255.255.255.192","255.255.255.0"],"answer":2,"why":"Un /26 toma 2 bits del último octeto: 128 más 64 da 192."}
+  ],
+  "cards": [
+    {"front":"¿Qué es una máscara de subred?","back":"Un número que indica qué parte de la dirección IP identifica a la red y qué parte al equipo."},
+    {"front":"Capas del modelo TCP/IP","back":"Acceso a la red, internet, transporte y aplicación."},
+    {"front":"¿Qué es la puerta de enlace?","back":"El dispositivo, normalmente un router, por el que un equipo sale hacia otras redes."},
+    {"front":"Saludo de tres vías de TCP","back":"SYN, SYN-ACK y ACK: así se establece una conexión TCP."},
+    {"front":"Fórmula de hosts utilizables en IPv4","back":"Dos elevado al número de bits de host, menos dos (la dirección de red y la de difusión)."},
+    {"front":"¿Qué es la latencia?","back":"El tiempo que tarda un dato en ir de un punto a otro de la red. Se mide en milisegundos."},
+    {"front":"¿Qué es el ancho de banda?","back":"La cantidad máxima de datos que un enlace puede transmitir por segundo."},
+    {"front":"¿Qué hace un firewall?","back":"Filtra el tráfico según reglas: permite o bloquea conexiones para proteger la red."},
+    {"front":"Topología en estrella","back":"Todos los equipos se conectan a un punto central, como un switch. Si falla el centro, cae la red."},
+    {"front":"¿Qué es una VPN?","back":"Una conexión cifrada sobre una red pública que permite trabajar como si estuvieras en la red privada."}
+  ]
+}

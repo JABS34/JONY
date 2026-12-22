@@ -11,8 +11,12 @@ const { createAiRouter } = require('./routes/ai');
 const { createMemoryRouter } = require('./routes/memory');
 const { PlannerStore } = require('./planner/store');
 const { createPlannerRouter } = require('./routes/planner');
+const { StudyStore } = require('./study/store');
+const { createStudyRouter } = require('./routes/study');
+const { createAiTask } = require('./ai/task');
+const { createAiLimiter } = require('./routes/helpers');
 
-// options (solo para pruebas): { ai: {...}, memoryFile, plannerFile, store, planner }
+// options (solo para pruebas): { ai: {...}, memoryFile, plannerFile, studyFile, store, planner, study }
 function createApp(options = {}) {
   const app = express();
   app.disable('x-powered-by');
@@ -21,8 +25,12 @@ function createApp(options = {}) {
   const store = options.store || new MemoryStore(options.memoryFile || config.MEMORY_FILE);
   const chat = createChatService({ ai, store, userName: config.USER_NAME });
   const planner = options.planner || new PlannerStore(options.plannerFile || config.PLANNER_FILE);
+  const study = options.study || new StudyStore(options.studyFile || config.STUDY_FILE);
+  const task = createAiTask({ ai, store });
+  const aiLimiter = createAiLimiter(); // compartido por estudio, documentos, codigo y diagramas
   app.locals.store = store;
   app.locals.planner = planner;
+  app.locals.study = study;
 
   applySecurity(app);
 
@@ -33,6 +41,7 @@ function createApp(options = {}) {
   app.use('/api', createChatRouter({ chat }));
   app.use('/api', createMemoryRouter({ store }));
   app.use('/api', createPlannerRouter({ planner, memory: store }));
+  app.use('/api', createStudyRouter({ study, task, aiLimiter }));
   app.use('/api', (req, res) => res.status(404).json({ error: 'No encontrado' }));
 
   app.use(

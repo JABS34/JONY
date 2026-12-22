@@ -1,0 +1,31 @@
+{
+  "quiz": [
+    {"question":"¿Qué significa la S de SOLID?","options":["Responsabilidad única","Seguridad del software","Separación de interfaces","Sustitución de Liskov"],"answer":0,"why":"La S es Single Responsibility: una clase debe tener una sola razón para cambiar. Liskov es la L."},
+    {"question":"¿Qué evento de Scrum sirve para mostrar el producto terminado del sprint a los interesados?","options":["La retrospectiva","La revisión del sprint","El scrum diario","La planificación del sprint"],"answer":1,"why":"En la revisión se inspecciona el incremento con los interesados. En la retrospectiva el equipo mejora su forma de trabajar."},
+    {"question":"¿Quién ordena el product backlog en Scrum?","options":["El scrum master","El cliente final","El product owner","El líder técnico"],"answer":2,"why":"El product owner es responsable de maximizar el valor y de ordenar el product backlog."},
+    {"question":"¿Qué comando de Git crea una rama nueva y cambia a ella?","options":["git merge nombre","git clone nombre","git push nombre","git switch -c nombre"],"answer":3,"why":"git switch -c crea la rama y te mueve a ella. También funciona git checkout -b."},
+    {"question":"¿Qué estructura de datos sigue el orden último en entrar, primero en salir?","options":["La pila","La cola","El árbol","El grafo"],"answer":0,"why":"La pila es LIFO, como una pila de platos. La cola es FIFO: el primero en entrar es el primero en salir."},
+    {"question":"¿Cuál es la complejidad de la búsqueda binaria en un arreglo ordenado?","options":["O(n)","O(log n)","O(1)","O(n²)"],"answer":1,"why":"En cada paso se descarta la mitad de los elementos, por eso crece de forma logarítmica."},
+    {"question":"¿Qué verifica una prueba unitaria?","options":["Todo el sistema con usuarios reales","La conexión entre dos servidores","Una pieza pequeña de código de forma aislada","El diseño visual de la interfaz"],"answer":2,"why":"Las pruebas unitarias comprueban funciones o clases aisladas; son rápidas y señalan el punto del fallo."},
+    {"question":"¿Qué patrón de diseño garantiza que exista una sola instancia de una clase?","options":["Observer","Factory Method","Adapter","Singleton"],"answer":3,"why":"Singleton controla la creación para que toda la aplicación use la misma instancia."},
+    {"question":"¿Qué método HTTP se usa normalmente para crear un recurso en una API REST?","options":["POST","GET","DELETE","HEAD"],"answer":0,"why":"POST envía datos para crear un recurso. GET solo consulta y DELETE elimina."},
+    {"question":"¿Qué es un requisito no funcional?","options":["Una función que se decidió no programar","Una cualidad del sistema, como su rendimiento o seguridad","Un error conocido del sistema","Una acción que realiza el usuario"],"answer":1,"why":"Los requisitos funcionales dicen qué hace el sistema; los no funcionales, qué tan bien lo hace."},
+    {"question":"¿Qué es la herencia en programación orientada a objetos?","options":["Que dos objetos compartan la misma memoria","Ocultar los datos internos de una clase","Que una clase reciba atributos y métodos de otra","Copiar código entre proyectos"],"answer":2,"why":"La clase hija reutiliza y puede ampliar el comportamiento de la clase padre."},
+    {"question":"¿Cómo se previene mejor una inyección SQL?","options":["Ocultando el botón de enviar","Usando nombres de tablas largos","Guardando las consultas en un archivo","Con consultas parametrizadas"],"answer":3,"why":"Las consultas parametrizadas separan los datos de la instrucción, así lo que escribe el usuario nunca se ejecuta como SQL."},
+    {"question":"¿Qué es refactorizar?","options":["Mejorar la estructura del código sin cambiar lo que hace","Agregar funciones nuevas","Traducir el código a otro lenguaje","Borrar las pruebas antiguas"],"answer":0,"why":"Refactorizar deja el código más claro y fácil de mantener, con el mismo comportamiento externo."},
+    {"question":"¿Qué hace la integración continua?","options":["Une dos empresas de software","Compila y prueba el código automáticamente con cada cambio","Mantiene el servidor siempre encendido","Escribe la documentación del proyecto"],"answer":1,"why":"Al integrar y probar seguido, los errores se detectan pronto y son más baratos de corregir."},
+    {"question":"¿Qué relación UML indica que las partes no existen sin el todo?","options":["Agregación","Dependencia","Composición","Asociación"],"answer":2,"why":"En la composición la vida de la parte depende del todo. En la agregación la parte puede existir por su cuenta."}
+  ],
+  "cards": [
+    {"front":"¿Qué es la encapsulación?","back":"Ocultar los datos internos de un objeto y permitir el acceso solo mediante sus métodos."},
+    {"front":"¿Qué es el polimorfismo?","back":"Que objetos de distintas clases respondan a la misma llamada, cada uno a su manera."},
+    {"front":"Roles de Scrum","back":"Product owner, scrum master y desarrolladores."},
+    {"front":"¿Qué es una API?","back":"Un conjunto de reglas para que un programa use las funciones de otro sin conocer su interior."},
+    {"front":"¿Qué es la deuda técnica?","back":"El costo futuro de haber elegido una solución rápida en vez de una mejor."},
+    {"front":"Alta cohesión y bajo acoplamiento","back":"Cada módulo hace una sola cosa bien y depende lo menos posible de los demás."},
+    {"front":"Principio DRY","back":"No te repitas: cada conocimiento debe estar en un solo lugar del sistema."},
+    {"front":"Modelo Vista Controlador","back":"Separa los datos (modelo), la pantalla (vista) y la lógica que los conecta (controlador)."},
+    {"front":"¿Qué es un commit?","back":"Una foto de los cambios del proyecto guardada en el historial de Git, con un mensaje."},
+    {"front":"Caja negra y caja blanca","back":"La caja negra prueba entradas y salidas sin ver el código. La caja blanca prueba los caminos internos."}
+  ]
+}

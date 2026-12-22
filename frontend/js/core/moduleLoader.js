@@ -22,6 +22,11 @@ export const MANIFEST = [
   { id: 'done',          name: 'Marcar como hecho', path: 'frontend/js/planner/done.js',         load: () => import('../planner/done.js') },
   { id: 'morning',       name: 'Resumen del día',  path: 'frontend/js/planner/morning.js',       load: () => import('../planner/morning.js') },
   { id: 'planner-search', name: 'Buscador',        path: 'frontend/js/planner/search.js',        load: () => import('../planner/search.js') },
+  { id: 'study-panel',   name: 'Estudio (panel)',  path: 'frontend/js/study/study-panel.js',     load: () => import('../study/study-panel.js') },
+  { id: 'practice',      name: 'Quiz y tarjetas',  path: 'frontend/js/study/practice.js',        load: () => import('../study/practice.js') },
+  { id: 'study-timer',   name: 'Tiempo de estudio', path: 'frontend/js/study/timer.js',          load: () => import('../study/timer.js') },
+  { id: 'study-summary', name: 'Resúmenes',        path: 'frontend/js/study/summary.js',         load: () => import('../study/summary.js') },
+  { id: 'study-stats',   name: 'Estadística',      path: 'frontend/js/study/stats-view.js',      load: () => import('../study/stats-view.js') },
 ];
 
 export async function loadAll(log, progress) {

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/voice/voice.css">
   <link rel="stylesheet" href="/css/memory/memory.css">
   <link rel="stylesheet" href="/css/planner/planner.css">
+  <link rel="stylesheet" href="/css/study/study.css">
   <link rel="stylesheet" href="/css/core/boot.css">
   <link rel="stylesheet" href="/css/core/panels.css">
   <link rel="stylesheet" href="/css/core/responsive.css">
@@ -29,6 +30,7 @@
         <button id="btn-focus" class="btn" type="button" aria-pressed="false">Concentración: apagada</button>
         <button id="btn-sound" class="btn" type="button" aria-pressed="false">Sonido: activado</button>
         <button id="btn-planner" class="btn" type="button">Mi día</button>
+        <button id="btn-study" class="btn" type="button">Estudio</button>
         <button id="btn-search" class="btn" type="button">Buscar</button>
         <button id="btn-help" class="btn" type="button">Comandos</button>
         <button id="btn-memory" class="btn" type="button">Memoria</button>
@@ -43,6 +45,7 @@
         <dl class="stats">
           <div><dt>Componentes</dt><dd id="stat-components" data-state="warn">Comprobando…</dd></div>
           <div><dt>Servidor</dt><dd id="stat-server" data-state="warn">Comprobando…</dd></div>
+          <div id="stat-study-row" hidden><dt>Estudiando</dt><dd id="stat-study" data-state="ok"></dd></div>
         </dl>
       </section>
 
@@ -144,6 +147,15 @@
       <button class="btn panel-close" type="button">Cerrar</button>
     </header>
     <div id="search-body" class="panel-body"></div>
+  </section>
+
+  <section id="panel-study" class="panel panel-wide" role="dialog" aria-modal="true" aria-labelledby="panel-study-title" hidden>
+    <header class="panel-head">
+      <h2 id="panel-study-title">Estudio</h2>
+      <button class="btn panel-close" type="button">Cerrar</button>
+    </header>
+    <div id="study-tabs" class="tabs" role="tablist" aria-label="Secciones de estudio"></div>
+    <div id="study-body" class="panel-body" role="tabpanel" tabindex="-1"></div>
   </section>
 
   <div id="alarm" class="alarm" role="alert" hidden>

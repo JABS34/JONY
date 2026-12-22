@@ -103,12 +103,6 @@ export function init() {
 
   // --- Proximas fases ---
   registerIntent({
-    id: 'soon-study', maxWords: 6, group: 'Próximamente', title: 'Modo estudio (Fase 5)', priority: 2,
-    patterns: [/\b(estudi\w*|quiz|flashcards?|resumen|resumir|estadistica|probabilidad)\b/],
-    examples: ['Quiero estudiar', 'Hazme un quiz'],
-    run: ({ called }) => sayComingSoon('El modo estudio', 5, { called }),
-  });
-  registerIntent({
     id: 'soon-docs', maxWords: 6, group: 'Próximamente', title: 'Código y documentos (Fase 6)', priority: 2,
     patterns: [/\b(codigo|programar|programa|diagrama|documento|informe)\b/],
     examples: ['Revisa mi código', 'Haz un diagrama'],

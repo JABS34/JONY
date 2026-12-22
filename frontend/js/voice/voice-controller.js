@@ -9,6 +9,7 @@ import * as sound from '../core/sound.js';
 import * as store from '../core/storage.js';
 import { createRecognizer, isSupported } from './recognizer.js';
 import { extractCommand } from './wake.js';
+import * as capture from '../core/voice-capture.js';
 
 const STATUS = {
   off: 'Micrófono apagado',
@@ -52,7 +53,8 @@ function setState(next, detail) {
   btn.dataset.state = next;
   btn.setAttribute('aria-pressed', String(enabled));
   btn.setAttribute('aria-label', LABEL[next]);
-  statusEl.textContent = detail || STATUS[next];
+  const cap = next === 'awake' ? capture.active() : null;
+  statusEl.textContent = detail || (cap && cap.status) || STATUS[next];
   bus.emit('listening', next === 'awake');
   bus.emit('thinking', next === 'processing');
 }
@@ -60,13 +62,13 @@ function setState(next, detail) {
 function idleState() {
   if (!enabled) return 'off';
   if (speaking) return 'paused';
-  return Date.now() < awakeUntil ? 'awake' : 'wake';
+  return capture.active() || Date.now() < awakeUntil ? 'awake' : 'wake';
 }
 
 function armAwake() {
   awakeUntil = Date.now() + CONFIG.awakeMs;
   clearTimeout(awakeTimer);
-  awakeTimer = setTimeout(() => { if (enabled && !speaking && state === 'awake') setState('wake'); }, CONFIG.awakeMs + 50);
+  awakeTimer = setTimeout(() => { if (enabled && !speaking && state === 'awake') setState(idleState()); }, CONFIG.awakeMs + 50);
   if (enabled && !speaking) setState('awake');
 }
 
@@ -88,6 +90,8 @@ function onFinal(text) {
   const awake = Date.now() < awakeUntil;
   const heard = extractCommand(text);
   let command;
+  const cap = capture.active();
+  if (cap && !heard.woke) { cap.onText(text); return; } // quiz o dictado en curso
   if (heard.woke) command = heard.command;
   else if (awake) command = heard.command;
   else return; // conversacion de fondo: se ignora, no se guarda ni se muestra
@@ -218,6 +222,7 @@ export function init() {
   bus.on('speaking', onSpeaking);
   bus.on('expect-reply', expectReply);
   bus.on('ai-thinking', onAiThinking);
+  bus.on('capture-changed', () => { if (enabled && !speaking && state !== 'processing') setState(idleState()); });
   setState('off');
 
   // Si lo dejaste encendido la ultima vez, se reanuda con tu primer toque o tecla (el navegador lo exige).

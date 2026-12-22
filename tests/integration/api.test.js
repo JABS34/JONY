@@ -35,7 +35,7 @@ function call(port, method, urlPath, { body, headers = {}, origin, raw } = {}) {
 }
 
 async function boot(ai, name) {
-  const server = createApp({ ai, memoryFile: path.join(tmp, name + '.json') }).listen(0, '127.0.0.1');
+  const server = createApp({ ai, memoryFile: path.join(tmp, name + '.json'), plannerFile: path.join(tmp, name + '-p.json'), studyFile: path.join(tmp, name + '-s.json') }).listen(0, '127.0.0.1');
   await new Promise((res) => server.once('listening', res));
   return { server, port: server.address().port };
 }
