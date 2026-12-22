@@ -1,6 +1,6 @@
 // Botones rapidos: "¿que quieres hacer hoy?"
 import { byId, el } from '../core/dom.js';
-import { say, sayComingSoon, openModule } from '../core/assistant.js';
+import { say, openModule } from '../core/assistant.js';
 import * as sound from '../core/sound.js';
 
 const ACTIONS = [
@@ -10,7 +10,8 @@ const ACTIONS = [
   { label: 'Organizar mi día', hint: 'Tareas, recordatorios, hábitos y calendario', phase: null, run: () => openModule('open-planner') },
   { label: 'Buscar en mis cosas', hint: 'Tareas, notas, hábitos y portafolio', phase: null, run: () => openModule('open-search') },
   { label: 'Estudiar', hint: 'Quizzes, tarjetas, resúmenes y estadística', phase: null, run: () => openModule('open-study') },
-  { label: 'Trabajar en un proyecto', hint: 'Código, diagramas y documentos', phase: 6, run: () => sayComingSoon('El trabajo con código y documentos', 6) },
+  { label: 'Trabajar en documentos', hint: 'Resumir PDF y Word, dictar y tareas ULEAM', phase: null, run: () => openModule('open-docs') },
+  { label: 'Programar', hint: 'Explicar, corregir código y hacer diagramas', phase: null, run: () => openModule('open-code') },
   { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', phase: null, run: () => openModule('start-chat') },
 ];
 

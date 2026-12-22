@@ -209,6 +209,7 @@ export function init() {
   statusEl = byId('mic-status');
   registerIntents();
   bus.on('mic-toggle', toggle);
+  bus.on('mic-request', () => { if (rec) enable({ announce: false }); }); // un modo manos libres necesita el microfono
 
   if (!isSupported()) {
     btn.disabled = true;

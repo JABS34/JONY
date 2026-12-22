@@ -27,6 +27,9 @@ export const MANIFEST = [
   { id: 'study-timer',   name: 'Tiempo de estudio', path: 'frontend/js/study/timer.js',          load: () => import('../study/timer.js') },
   { id: 'study-summary', name: 'Resúmenes',        path: 'frontend/js/study/summary.js',         load: () => import('../study/summary.js') },
   { id: 'study-stats',   name: 'Estadística',      path: 'frontend/js/study/stats-view.js',      load: () => import('../study/stats-view.js') },
+  { id: 'docs-panel',    name: 'Documentos (panel)', path: 'frontend/js/docs/docs-panel.js',     load: () => import('../docs/docs-panel.js') },
+  { id: 'dictation',     name: 'Dictado y descargas', path: 'frontend/js/docs/dictation.js',     load: () => import('../docs/dictation.js') },
+  { id: 'code-panel',    name: 'Código y diagramas', path: 'frontend/js/code/code-panel.js',     load: () => import('../code/code-panel.js') },
 ];
 
 export async function loadAll(log, progress) {

@@ -1,7 +1,7 @@
 {
   "name": "jony",
-  "version": "5.0.0",
-  "description": "JONY - asistente web estilo JARVIS (Fase 5: modo estudio con quiz, tarjetas, resumenes, tiempo de estudio y estadistica paso a paso)",
+  "version": "6.0.0",
+  "description": "JONY - asistente web estilo JARVIS (Fase 6: documentos en Word y PDF, resumen de archivos, modo programador y diagramas)",
   "private": true,
   "main": "backend/server.js",
   "scripts": {

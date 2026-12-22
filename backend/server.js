@@ -13,6 +13,8 @@ const { PlannerStore } = require('./planner/store');
 const { createPlannerRouter } = require('./routes/planner');
 const { StudyStore } = require('./study/store');
 const { createStudyRouter } = require('./routes/study');
+const { createDocsRouter } = require('./routes/docs');
+const { createCodeRouter } = require('./routes/code');
 const { createAiTask } = require('./ai/task');
 const { createAiLimiter } = require('./routes/helpers');
 
@@ -42,6 +44,8 @@ function createApp(options = {}) {
   app.use('/api', createMemoryRouter({ store }));
   app.use('/api', createPlannerRouter({ planner, memory: store }));
   app.use('/api', createStudyRouter({ study, task, aiLimiter }));
+  app.use('/api', createDocsRouter({ task, aiLimiter }));
+  app.use('/api', createCodeRouter({ task, aiLimiter }));
   app.use('/api', (req, res) => res.status(404).json({ error: 'No encontrado' }));
 
   app.use(

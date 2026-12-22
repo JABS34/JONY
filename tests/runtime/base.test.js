@@ -10,7 +10,7 @@ async function scenario({ tag, serverUp }) {
   const esc = () => d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   r.ok(tag + ': arranca', w.__JONY_READY__ === true, 'no arranco en 15s');
   r.ok(tag + ': boot removido y sin pantalla de error', !d.getElementById('boot') && d.getElementById('fatal').hidden);
-  r.ok(tag + ': 8 botones rapidos', d.querySelectorAll('#quick-list button').length === 8, d.querySelectorAll('#quick-list button').length);
+  r.ok(tag + ': 9 botones rapidos', d.querySelectorAll('#quick-list button').length === 9, d.querySelectorAll('#quick-list button').length);
   await sleep(150);
   r.ok(tag + ': saludo completo con nombre', /Soy JONY\. ¿Qué se le ofrece hoy\?$/.test(p.say()) && p.say().includes('Jonathan'), p.say());
   r.ok(tag + ': estado del servidor', d.getElementById('stat-server').textContent === (serverUp ? 'En línea' : 'Sin conexión'));
@@ -46,7 +46,7 @@ async function scenario({ tag, serverUp }) {
   d.getElementById('btn-diag').click(); await sleep(200);
   r.ok(tag + ': diagnostico abre', !d.getElementById('panel-diag').hidden);
   const rows = [...d.querySelectorAll('#diag-body tbody tr')].map((x) => x.textContent);
-  r.ok(tag + ': diagnostico lista 31 componentes', rows.length === 31, rows.length);
+  r.ok(tag + ': diagnostico lista 34 componentes', rows.length === 34, rows.length);
   const warns = rows.filter((x) => x.includes('Aviso')).length;
   r.ok(tag + ': 4 avisos esperados (sonido, particulas, nucleo 3D, IA sin clave)', warns === 4, warns);
   r.ok(tag + ': diagnostico nombra archivos', d.getElementById('diag-body').textContent.includes('frontend/js/core/core3d.js'));

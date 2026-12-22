@@ -5,6 +5,7 @@ import { say } from '../core/assistant.js';
 import { registerIntent } from '../core/intents.js';
 import * as state from './state.js';
 import { button, errorText } from './ui.js';
+import { spokenSummary, summaryCard } from './summary-card.js';
 
 export const MAX_BYTES = 14000; // el servidor admite 16 KB por peticion
 const form = { text: '', busy: false, error: '', result: null };
@@ -26,7 +27,7 @@ export async function run({ text = '', topic = '', called = false }) {
     form.result = { title: topic ? 'Resumen: ' + topic : 'Resumen de tu texto', summary, source, notice };
     form.busy = false;
     bus.emit('study-redraw');
-    return say(called || topic ? spoken(form.result) : 'Listo, aquí tienes el resumen.', { called });
+    return say(called || topic ? spokenSummary(form.result) : 'Listo, aquí tienes el resumen.', { called });
   } catch (err) {
     form.busy = false;
     form.error = errorText(err);
@@ -34,8 +35,6 @@ export async function run({ text = '', topic = '', called = false }) {
     return say(form.error, { called });
   }
 }
-
-const spoken = (r) => r.summary.replace(/^- /gm, '').replace(/\n+/g, ' ');
 
 export function view() {
   const area = el('textarea', {
@@ -52,12 +51,7 @@ export function view() {
     ]),
     el('p', { class: 'muted', text: 'Con la IA activa, el texto se envía a Claude para resumirlo. Sin IA, elijo las frases más importantes en tu computadora.' }),
     form.error ? el('p', { class: 'error-text', text: form.error, attrs: { role: 'alert' } }) : null,
-    r ? el('article', { class: 'card summary' }, [
-      el('h4', { text: r.title }),
-      ...r.summary.split('\n').filter((l) => l.trim()).map((l) => el('p', { class: l.startsWith('- ') ? 'bullet' : '', text: l.replace(/^- /, '') })),
-      r.notice ? el('p', { class: 'muted', text: r.notice }) : null,
-      button('Leer en voz alta', () => say(spoken(r), { called: true }), { small: true }),
-    ]) : null,
+    r ? summaryCard(r) : null,
   ];
 }
 

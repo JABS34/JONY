@@ -10,7 +10,7 @@ function sentencesOf(text) {
   return String(text)
     .split(/\n+/)
     .flatMap((line) => line.match(/.+?(?:[.!?…]+(?=\s|$)|$)/g) || [])
-    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .map((s) => s.replace(/^\s*[-•*]\s+/, '').replace(/\s+/g, ' ').trim())
     .filter((s) => wordsOf(s).length >= 3);
 }
 

@@ -142,3 +142,36 @@ Cada función de la agenda es un módulo aparte en `moduleLoader.js`: si uno fal
 
 ### Pruebas nuevas
 `unit/study-stats.test.js` · `unit/study-logic.test.js` · `integration/study-api.test.js` · `runtime/study.test.js`
+
+---
+## Fase 6: Documentos y código
+
+### Backend
+| Archivo | Qué hace | Si falla… |
+|---|---|---|
+| `backend/routes/docs.js` · `backend/docs/service.js` | Resumir por partes, corregir y preparar tareas con IA | «Falta el texto…» o resumen local |
+| `backend/docs/template.js` | Estructura guiada de la tarea sin IA | Tarea vacía |
+| `backend/routes/code.js` · `backend/code/service.js` | Explicar, buscar errores, mejorar y diagramas con IA | Error 400/503 en Código |
+
+### Documentos (`frontend/js/docs/`)
+| Archivo | Qué hace |
+|---|---|
+| `docs-panel.js` | Panel, pestañas y órdenes |
+| `files-view.js` · `read-file.js` · `summarize.js` · `chunks.js` | Pestaña de resumir · leer PDF/Word/texto · resumir por partes · cortar el texto |
+| `editor-view.js` · `draft.js` · `export.js` | Editor · borrador guardado · descarga |
+| `dictation.js` · `dictation-text.js` | Dictado y sus órdenes · signos hablados (puro) |
+| `homework-view.js` | Tarea ULEAM y datos de portada |
+| `model.js` | Títulos, portada y formatos |
+| `docx-write.js` · `zip.js` · `pdf-write.js` · `pdf-metrics.js` | Crear Word y PDF sin librerías externas |
+
+### Código (`frontend/js/code/`)
+| Archivo | Qué hace |
+|---|---|
+| `code-panel.js` · `assist-view.js` · `diagram-view.js` | Panel y órdenes · Programador · Diagramas |
+| `local-check.js` · `reply.js` | Revisión sin IA · separar texto y código de la respuesta |
+| `diagram/parse.js` · `layout.js` · `svg.js` | Pasos a grafo · colocación · dibujo, SVG y PNG |
+
+También: `core/download.js` (descargas), `css/docs/docs.css` y `vendor/pdfjs/` (lector de PDF de Mozilla, local; se carga solo al abrir un PDF).
+
+### Pruebas nuevas
+`unit/docs-logic.test.js` · `unit/code-logic.test.js` · `integration/docs-api.test.js` · `runtime/docs.test.js`

@@ -1,7 +1,7 @@
 # Estado del proyecto JONY
 
-**Último punto completado:** Fase 5 (modo estudio), construida y probada.
-**Siguiente paso:** Fase 6 (documentos, código y diagramas).
+**Último punto completado:** Fase 6 (documentos, código y diagramas), construida y probada.
+**Siguiente paso:** Fase 7 (HUD y extras).
 
 | Fase | Estado |
 |---|---|
@@ -10,8 +10,8 @@
 | 3. Cerebro IA | Hecha |
 | 4. Agenda | Hecha |
 | 5. Estudio | Hecha |
-| 6. Documentos y código | Siguiente |
-| 7. HUD y extras | Pendiente |
+| 6. Documentos y código | Hecha |
+| 7. HUD y extras | Siguiente |
 | 8. Revisión final | Pendiente |
 
 ## Cómo retomar
@@ -23,3 +23,4 @@
 - Micrófono y voz reales: las pruebas los simulan. Falta usarlo en Chrome o Edge con tu micrófono.
 - La IA real: las pruebas usan un servidor que la imita, porque aquí no hay clave.
 - El 3D se vio en un Chromium sin tarjeta gráfica; el rendimiento en tu PC puede ser distinto.
+- Los Word se abrieron con LibreOffice, no con Microsoft Word.

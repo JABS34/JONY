@@ -55,7 +55,7 @@ function expect(name, cond, extra = '') {
     expect('portfolio 200', pf.status === 200, pf.status);
     expect('portfolio tiene listas', Array.isArray(pfJson.skills) && Array.isArray(pfJson.projects));
 
-    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/core/core3d.js', '/js/voice/voice-controller.js', '/js/voice/wake.js', '/js/modules/help.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css', '/css/voice/voice.css', '/js/study/study-panel.js', '/css/study/study.css']) {
+    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/core/core3d.js', '/js/voice/voice-controller.js', '/js/voice/wake.js', '/js/modules/help.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css', '/css/voice/voice.css', '/js/study/study-panel.js', '/css/study/study.css', '/js/docs/docs-panel.js', '/js/code/code-panel.js', '/css/docs/docs.css']) {
       const r = await request(port, p);
       expect('estatico ' + p, r.status === 200, r.status);
     }
@@ -64,6 +64,11 @@ function expect(name, cond, extra = '') {
 
     const three = await request(port, '/vendor/three/three.module.min.js');
     expect('Three.js local se sirve como JavaScript', three.status === 200 && /javascript/.test(three.headers['content-type'] || '') && three.body.includes('"170"'), three.status + ' ' + three.headers['content-type']);
+
+    for (const f of ['pdf.min.mjs', 'pdf.worker.min.mjs']) {
+      const r = await request(port, '/vendor/pdfjs/' + f);
+      expect('pdf.js local se sirve como JavaScript: ' + f, r.status === 200 && /javascript/.test(r.headers['content-type'] || ''), r.status + ' ' + r.headers['content-type']);
+    }
 
     expect('/api desconocido = 404 JSON', (await request(port, '/api/nada')).status === 404);
     expect('ruta desconocida = 404', (await request(port, '/nada')).status === 404);

@@ -1,4 +1,4 @@
-# JONY — asistente estilo JARVIS (Fases 1 a 5)
+# JONY — asistente estilo JARVIS (Fases 1 a 6)
 
 ## Cómo abrirlo en Windows
 1. Instala **Node.js LTS** desde https://nodejs.org (una sola vez).
@@ -76,6 +76,43 @@ Cosas que conviene saber:
 - El cronómetro sigue contando aunque cierres JONY. Si lo olvidas encendido, guarda como máximo 6 horas.
 - Tu historial se guarda en `backend/data/study.json`, solo en tu PC.
 
+## Documentos (Fase 6)
+Abre **Documentos** (botón de arriba) o dilo por voz.
+
+| Quieres… | Di o escribe… |
+|---|---|
+| Resumir un PDF o Word | «Quiero subir un PDF», elige o arrastra el archivo y di «Resume el documento» |
+| Dictar un documento | «Quiero dictar un documento titulado Informe de redes» |
+| Dar formato al dictar | «título Introducción», «viñeta», «coma», «punto y aparte», «dos puntos», «borra eso», «lee lo que llevo» |
+| Terminar | «Termina el dictado» |
+| Descargar | «Descárgalo en Word», «Descárgalo en PDF», «Descarga el PDF» |
+| Corregir (necesita IA) | «Corrige el documento», «Haz el texto más formal» |
+| Una tarea de la universidad | «Ayúdame con un trabajo de la universidad sobre energía solar» |
+
+Cosas que conviene saber:
+- El navegador exige que **tú** elijas el archivo con un clic; por seguridad ninguna página puede tomarlo sola.
+- Se leen PDF con texto, Word `.docx`, `.txt` y `.md` de hasta 25 MB. Un PDF escaneado (solo imágenes) o un `.doc` antiguo no se pueden leer.
+- El archivo se lee en tu navegador. Con la IA activa se envía a Claude solo su texto; sin IA, el resumen se arma con las frases más importantes y no sale nada de tu PC.
+- **Formato ULEAM:** según la guía PAT-04-F-019: A4, márgenes de 2,54 cm, Times New Roman 12, interlineado 1,5, texto justificado, numeración romana y luego arábiga, y referencias con sangría francesa. La guía no fija la portada; la de JONY es una propuesta.
+- La IA prepara un **borrador**: marca con `[agregar fuente]` lo que debes respaldar y no inventa citas a propósito, pero revisa todo antes de entregar.
+- El borrador se guarda en este navegador. Descárgalo: si borras los datos del navegador, se pierde.
+- El PDF no tiene emojis ni alfabetos no latinos; JONY te avisa cuántos símbolos cambió. En Word sí se conservan.
+
+## Código y diagramas (Fase 6)
+Abre **Código** (botón de arriba) o di «Modo programador».
+
+| Quieres… | Di o escribe… |
+|---|---|
+| Entender un código | Pégalo y di «Explica mi código» |
+| Encontrar errores | «Busca errores en mi código» |
+| Mejorarlo | «Mejora mi código» |
+| Un diagrama | «Haz un diagrama de pedir datos, validar, luego guardar» |
+| Guardarlo | «Descarga el diagrama» (PNG) o el botón SVG |
+
+- «Buscar errores» incluye una revisión rápida sin IA (cierres que faltan, `=` por `==`, claves escritas en el código, inyección SQL…). Es una ayuda, no un compilador. Explicar y mejorar sí necesitan la IA.
+- JONY no ejecuta tu código. Quita contraseñas antes de pegarlo.
+- Los diagramas escritos por pasos no necesitan IA: un paso por línea, y las decisiones así: `¿Hay stock? sí: Vender; no: Avisar`. Si una rama nombra un paso que ya existe, vuelve a él.
+
 ## Privacidad de la voz
 Mientras el micrófono está encendido, Chrome/Edge envía el audio a su servicio de reconocimiento de voz
 para convertirlo en texto (necesita internet). JONY no guarda el audio y solo actúa cuando oye «Oye JONY».
@@ -84,6 +121,6 @@ Apaga el micrófono cuando no lo uses.
 ## Seguridad
 Servidor solo local (127.0.0.1), política de contenido estricta (sin scripts ni estilos en línea),
 la página solo se lee (GET/HEAD) y las escrituras exigen el mismo origen y JSON, lista de hosts permitidos, límite de peticiones, sin `innerHTML`,
-Three.js alojado localmente (sin CDN).
+Three.js y pdf.js alojados localmente (sin CDN).
 
 Más detalle de carpetas en `docs/ESTRUCTURA.md`.

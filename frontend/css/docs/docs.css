@@ -1,0 +1,21 @@
+/* Documentos y codigo: zona para soltar archivos, editor, bloques de codigo y diagramas. */
+.dropzone {
+  display: grid; justify-items: center; gap: 10px; padding: 26px 18px; text-align: center; overflow-wrap: anywhere;
+  border: 1px dashed var(--line-strong); border-radius: 10px; background: var(--panel); transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.dropzone.over { background: rgba(53, 224, 255, 0.16); border-color: var(--cyan); transform: scale(1.01); }
+.panel-body .doc-area { min-height: 300px; }
+.panel-body textarea[readonly] { border-color: var(--cyan); }
+.plain { max-height: 320px; overflow: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; color: var(--muted); }
+
+.panel-body .code-area, .code-block pre { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 0.92rem; tab-size: 2; }
+.panel-body .code-area { min-height: 260px; white-space: pre; overflow: auto; }
+.code-block { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; min-width: 0; }
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+.code-block pre { margin: 0; padding: 12px; overflow: auto; max-height: 460px; line-height: 1.5; }
+.issues { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.issues .error::marker { color: var(--danger); }
+.issues .warn::marker { color: var(--warn); }
+
+.diagram { max-height: 560px; overflow: auto; background: #fff; border-radius: 8px; padding: 8px; }
+.diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; min-width: min(420px, 100%); }

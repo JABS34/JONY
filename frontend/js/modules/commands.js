@@ -2,7 +2,7 @@
 // el campo de texto y la voz comparten exactamente estas reglas.
 import { byId } from '../core/dom.js';
 import { CONFIG } from '../core/config.js';
-import { say, sayComingSoon, openModule, lastJonyMessage } from '../core/assistant.js';
+import { say, openModule, lastJonyMessage } from '../core/assistant.js';
 import { registerIntent, dispatch } from '../core/intents.js';
 import * as sound from '../core/sound.js';
 import * as panels from '../core/panels.js';
@@ -99,14 +99,6 @@ export function init() {
     patterns: [/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|jony|que tal)\b/],
     examples: ['Hola', 'Buenas tardes'],
     run: ({ called }) => say('Hola, ' + CONFIG.userName + '. ¿En qué te ayudo?', { called }),
-  });
-
-  // --- Proximas fases ---
-  registerIntent({
-    id: 'soon-docs', maxWords: 6, group: 'Próximamente', title: 'Código y documentos (Fase 6)', priority: 2,
-    patterns: [/\b(codigo|programar|programa|diagrama|documento|informe)\b/],
-    examples: ['Revisa mi código', 'Haz un diagrama'],
-    run: ({ called }) => sayComingSoon('El trabajo con código y documentos', 6, { called }),
   });
 
   // --- Campo de texto ---
