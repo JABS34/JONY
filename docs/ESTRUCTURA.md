@@ -1,7 +1,7 @@
 # Estructura de JONY y dónde buscar cada error
 
 Regla: **una carpeta = una responsabilidad**. Si algo falla, el panel **Diagnóstico**
-(botón arriba a la derecha o decir "estado del sistema") te dice el archivo exacto.
+(botón arriba a la derecha o decir "Oye JONY, estado del sistema") te dice el archivo exacto.
 
 ## Backend (`backend/`)
 | Archivo | Qué hace | Si falla… |
@@ -14,28 +14,52 @@ Regla: **una carpeta = una responsabilidad**. Si algo falla, el panel **Diagnós
 | `data/portfolio.json` | **Tus datos del portafolio** (edítalo aquí) | Error de formato: revisa comas y comillas |
 
 ## Frontend (`frontend/`)
-| Carpeta / archivo | Qué hace |
+### Núcleo (`js/core/`)
+| Archivo | Qué hace |
 |---|---|
-| `index.html` | Estructura de la página (sin scripts ni estilos en línea, por seguridad) |
-| `css/core/base.css` | Colores, tipografías, reinicio |
-| `css/core/hud.css` | Núcleo de JONY, reloj, botones rápidos, campo de órdenes |
-| `css/core/boot.css` | Animación de arranque y pantalla de error |
-| `css/core/panels.css` | Paneles de portafolio y diagnóstico |
-| `css/core/responsive.css` | Celular y pantallas pequeñas |
-| `js/main.js` | Arranque: inicia cada pieza y la registra |
-| `js/core/boot.js` | Animación de arranque (muestra la carga real) |
-| `js/core/assistant.js` | Lo que JONY escribe y dice; saludo según la hora |
-| `js/core/speech.js` | Voz de JONY |
-| `js/core/sound.js` | Sonidos |
-| `js/core/particles.js` | Fondo de partículas |
-| `js/core/hud.js` | Reloj, estado del sistema, botón de sonido |
-| `js/core/panels.js` | Abrir/cerrar paneles |
-| `js/core/moduleLoader.js` | **Lista de módulos**; uno roto no tumba a los demás |
-| `js/core/registry.js` | Registro de estados y errores (lo lee el diagnóstico) |
-| `js/modules/quick-actions.js` | Botones "¿Qué quieres hacer hoy?" |
-| `js/modules/commands.js` | Órdenes escritas (en la Fase 2 serán por voz) |
-| `js/modules/diagnostics.js` | Panel de diagnóstico |
-| `js/portfolio/portfolio.js` | Sección de portafolio |
+| `main.js` (en `js/`) | Arranque: inicia cada pieza y la registra |
+| `boot.js` | Animación de arranque (muestra la carga real) |
+| `assistant.js` | Lo que JONY escribe y dice; saludo según la hora |
+| `intents.js` | **Registro central de órdenes**: texto y voz usan las mismas reglas |
+| `speech.js` | Voz de JONY (síntesis) |
+| `sound.js` | Sonidos |
+| `focus.js` | Estado del modo concentración |
+| `core3d.js` / `core3d-scene.js` | Núcleo 3D (Three.js): carga y escena. Si falla, queda el núcleo 2D |
+| `particles.js` | Fondo de partículas |
+| `hud.js` | Reloj, estado del sistema, botones de la barra superior |
+| `panels.js` | Abrir/cerrar paneles |
+| `moduleLoader.js` | **Lista de módulos**; uno roto no tumba a los demás |
+| `registry.js` | Registro de estados y errores (lo lee el diagnóstico) |
+
+### Voz (`js/voice/`)
+| Archivo | Qué hace |
+|---|---|
+| `wake.js` | Detecta "Oye JONY" y separa la orden (funciones puras) |
+| `recognizer.js` | Reconocimiento de voz del navegador: reinicio automático, pausa, errores |
+| `voice-controller.js` | Botón del micrófono, estados visibles, envío de órdenes |
+
+### Módulos (`js/modules/` y `js/portfolio/`)
+`commands.js` (órdenes básicas y campo de texto) · `quick-actions.js` (botones) ·
+`focus-mode.js` (modo concentración) · `help.js` (lista de comandos) ·
+`diagnostics.js` (diagnóstico) · `portfolio/portfolio.js` (portafolio).
+
+### Estilos (`css/`)
+`core/base.css` · `core/hud.css` · `core/boot.css` · `core/panels.css` · `core/responsive.css` · `voice/voice.css`
+
+### Librerías (`vendor/`)
+`three/` — Three.js r170 alojado localmente (sin CDN, por seguridad).
+
+## Cómo agregar una orden nueva (texto y voz a la vez)
+En cualquier módulo, dentro de `init()`:
+```js
+registerIntent({
+  id: 'mi-orden', group: 'Mi grupo', title: 'Qué hace',
+  patterns: [/\b(palabra1|sinonimo2)\b/],   // texto sin acentos ni mayúsculas
+  examples: ['Ejemplo de frase'],
+  run: ({ called }) => say('Hecho.', { called }),
+});
+```
+Aparece sola en el panel "Comandos" y funciona escrita o por voz.
 
 ## Cómo agregar un módulo en las próximas fases
 1. Crear `frontend/js/modules/<nombre>.js` que exporte `init()`.
@@ -43,6 +67,45 @@ Regla: **una carpeta = una responsabilidad**. Si algo falla, el panel **Diagnós
 3. Aparecerá solo en el diagnóstico, con su archivo y su estado.
 
 ## Revisar todo antes de usar
+- `npm install` (la primera vez, incluye las herramientas de prueba).
 - `npm run check` → sintaxis, imports, ids del HTML, JSON y reglas de seguridad.
 - `npm run smoke` → prueba el servidor y sus defensas.
-- `npm test` → ambos.
+- `npm test` → todo lo anterior + `tests/` (voz, pantalla completa simulada, escena 3D).
+
+## Pruebas (`tests/`)
+`unit/wake.test.js` (palabra de activación) · `unit/scene.test.js` (escena 3D con Three.js real) ·
+`runtime/base.test.js` (página completa) · `runtime/voice.test.js` (micrófono y voz simulados).
+
+
+---
+## Fase 4: Agenda (`backend/planner/`, `backend/routes/planner.js`, `frontend/js/planner/`)
+
+### Backend
+| Archivo | Qué hace | Si falla… |
+|---|---|---|
+| `backend/planner/json-file.js` | Archivo JSON con escritura atómica y en serie | Datos que no se guardan |
+| `backend/planner/validate.js` | Reglas de fechas, horas, ids y límites | Error 400 al guardar |
+| `backend/planner/store.js` | Tareas, recordatorios y hábitos (`backend/data/planner.json`) | Agenda vacía o con error |
+| `backend/planner/search.js` | Buscador (agenda, notas y portafolio) | Búsquedas sin resultados |
+| `backend/routes/planner.js` | API `/api/planner`, `/api/tasks`, `/api/reminders`, `/api/habits`, `/api/search` | «No pude cargar tu agenda» |
+
+### Frontend (`frontend/js/planner/`)
+| Archivo | Qué hace |
+|---|---|
+| `state.js` | Estado compartido de la agenda y llamadas al servidor |
+| `dates.js` | **Fechas y horas habladas** («mañana a las 5 de la tarde», «en 10 minutos», «el lunes») |
+| `nlu.js` | Sacar títulos de una frase y buscar «la tarea del informe» por palabras |
+| `habits-logic.js` | Rachas y progreso semanal |
+| `report.js` | Texto del resumen del día |
+| `tasks.js` · `reminders.js` · `habits.js` · `done.js` | Órdenes de voz/texto (cada una en su módulo) |
+| `reminders.js` | Además: el reloj que dispara las alarmas, la alarma y «posponer» |
+| `morning.js` | Resumen del día al entrar y «qué tengo hoy» |
+| `search.js` | Buscador y su panel |
+| `planner-panel.js` | Panel «Mi día» con pestañas (tareas y recordatorios) |
+| `habits-view.js` · `calendar-view.js` | Pestañas de hábitos (rachas, tira de 28 días) y calendario (se cargan al abrirlas) |
+
+Cada función de la agenda es un módulo aparte en `moduleLoader.js`: si uno falla, el Diagnóstico dice cuál y los demás siguen.
+
+### Pruebas nuevas
+`unit/planner-logic.test.js` (fechas, títulos, rachas, resumen) · `unit/planner-store.test.js` (almacén) ·
+`integration/planner-api.test.js` (API, seguridad, buscador) · `runtime/planner.test.js` (página completa: voz/texto, alarma, panel, calendario).

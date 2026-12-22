@@ -1,6 +1,7 @@
 // Sonidos sintetizados con Web Audio (sin archivos). Silenciables.
 import * as store from './storage.js';
 import { bus } from './bus.js';
+import * as focus from './focus.js';
 
 let ctx = null;
 let muted = false;
@@ -12,6 +13,7 @@ const PRESETS = {
   open:   [{ freq: 400, to: 900, dur: 0.14, vol: 0.035 }],
   close:  [{ freq: 900, to: 400, dur: 0.12, vol: 0.03 }],
   error:  [{ freq: 200, to: 120, dur: 0.25, type: 'square', vol: 0.025 }],
+  alarm:  [{ freq: 880, dur: 0.18, vol: 0.06 }, { freq: 880, dur: 0.18, delay: 0.28, vol: 0.06 }, { freq: 1175, dur: 0.32, delay: 0.56, vol: 0.06 }],
 };
 
 function getContext(force = false) {
@@ -56,7 +58,7 @@ export function init() {
 
 export function play(name) {
   const preset = PRESETS[name];
-  if (!preset) return;
+  if (!preset || (focus.isOn() && name !== 'alarm')) return; // en modo concentracion solo suena la alarma que tu pediste
   const c = getContext();
   if (!c || c.state !== 'running') return;
   try {

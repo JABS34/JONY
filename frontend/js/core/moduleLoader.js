@@ -5,10 +5,23 @@ import { report } from './registry.js';
 
 // Para agregar un modulo nuevo en una fase futura: anadelo aqui y crea su archivo.
 export const MANIFEST = [
-  { id: 'quick-actions', name: 'Botones rápidos', path: 'frontend/js/modules/quick-actions.js', load: () => import('../modules/quick-actions.js') },
-  { id: 'commands',      name: 'Comandos de texto', path: 'frontend/js/modules/commands.js',      load: () => import('../modules/commands.js') },
-  { id: 'portfolio',     name: 'Portafolio',       path: 'frontend/js/portfolio/portfolio.js',    load: () => import('../portfolio/portfolio.js') },
-  { id: 'diagnostics',   name: 'Diagnóstico',      path: 'frontend/js/modules/diagnostics.js',    load: () => import('../modules/diagnostics.js') },
+  { id: 'quick-actions', name: 'Botones rápidos',   path: 'frontend/js/modules/quick-actions.js',  load: () => import('../modules/quick-actions.js') },
+  { id: 'commands',      name: 'Comandos',          path: 'frontend/js/modules/commands.js',       load: () => import('../modules/commands.js') },
+  { id: 'voice',         name: 'Voz y escucha',     path: 'frontend/js/voice/voice-controller.js', load: () => import('../voice/voice-controller.js') },
+  { id: 'focus-mode',    name: 'Modo concentración', path: 'frontend/js/modules/focus-mode.js',    load: () => import('../modules/focus-mode.js') },
+  { id: 'ai-chat',       name: 'Cerebro de IA',     path: 'frontend/js/ai/ai-chat.js',             load: () => import('../ai/ai-chat.js') },
+  { id: 'personality',   name: 'Personalidades',    path: 'frontend/js/ai/personality.js',         load: () => import('../ai/personality.js') },
+  { id: 'memory',        name: 'Memoria',           path: 'frontend/js/memory/memory.js',          load: () => import('../memory/memory.js') },
+  { id: 'help',          name: 'Lista de comandos', path: 'frontend/js/modules/help.js',           load: () => import('../modules/help.js') },
+  { id: 'portfolio',     name: 'Portafolio',        path: 'frontend/js/portfolio/portfolio.js',    load: () => import('../portfolio/portfolio.js') },
+  { id: 'diagnostics',   name: 'Diagnóstico',       path: 'frontend/js/modules/diagnostics.js',    load: () => import('../modules/diagnostics.js') },
+  { id: 'planner-panel', name: 'Agenda (panel)',  path: 'frontend/js/planner/planner-panel.js', load: () => import('../planner/planner-panel.js') },
+  { id: 'tasks',         name: 'Tareas',           path: 'frontend/js/planner/tasks.js',         load: () => import('../planner/tasks.js') },
+  { id: 'reminders',     name: 'Recordatorios',    path: 'frontend/js/planner/reminders.js',     load: () => import('../planner/reminders.js') },
+  { id: 'habits',        name: 'Hábitos',          path: 'frontend/js/planner/habits.js',        load: () => import('../planner/habits.js') },
+  { id: 'done',          name: 'Marcar como hecho', path: 'frontend/js/planner/done.js',         load: () => import('../planner/done.js') },
+  { id: 'morning',       name: 'Resumen del día',  path: 'frontend/js/planner/morning.js',       load: () => import('../planner/morning.js') },
+  { id: 'planner-search', name: 'Buscador',        path: 'frontend/js/planner/search.js',        load: () => import('../planner/search.js') },
 ];
 
 export async function loadAll(log, progress) {

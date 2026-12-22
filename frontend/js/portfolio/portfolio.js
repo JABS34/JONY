@@ -132,7 +132,8 @@ function render(data) {
   );
 }
 
-async function open() {
+async function open(data) {
+  const called = Boolean(data && data.called);
   panels.open('panel-portfolio');
   const body = byId('portfolio-body');
   body.setAttribute('aria-busy', 'true');
@@ -140,13 +141,13 @@ async function open() {
   try {
     const data = await loadData();
     render(data);
-    say('Aquí tienes tu portafolio, ' + CONFIG.userName + '.');
+    say('Aquí tienes tu portafolio, ' + CONFIG.userName + '.', { called });
   } catch (err) {
     body.replaceChildren(
       el('p', { class: 'error-text', text: 'No pude cargar el portafolio: ' + (err && err.message ? err.message : 'error desconocido') }),
       el('p', { class: 'muted', text: 'Comprueba que el servidor esté encendido (INICIAR.bat) y que backend/data/portfolio.json sea válido.' })
     );
-    say('No pude cargar el portafolio. Revisa el servidor.');
+    say('No pude cargar el portafolio. Revisa el servidor.', { called });
   } finally {
     body.removeAttribute('aria-busy');
   }

@@ -2,6 +2,8 @@
 // Levanta el servidor en un puerto libre y prueba rutas, cabeceras y defensas.
 // Uso: npm run smoke
 const http = require('http');
+const os = require('os');
+const path = require('path');
 const { createApp } = require('../backend/server');
 
 function request(port, path, { method = 'GET', host } = {}) {
@@ -24,7 +26,7 @@ function expect(name, cond, extra = '') {
 }
 
 (async () => {
-  const server = createApp().listen(0, '127.0.0.1');
+  const server = createApp({ memoryFile: path.join(os.tmpdir(), 'jony-smoke-' + process.pid + '.json'), ai: { apiKey: '' } }).listen(0, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
   const { port } = server.address();
   try {
@@ -47,23 +49,27 @@ function expect(name, cond, extra = '') {
     expect('portfolio 200', pf.status === 200, pf.status);
     expect('portfolio tiene listas', Array.isArray(pfJson.skills) && Array.isArray(pfJson.projects));
 
-    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css']) {
+    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/core/core3d.js', '/js/voice/voice-controller.js', '/js/voice/wake.js', '/js/modules/help.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css', '/css/voice/voice.css']) {
       const r = await request(port, p);
       expect('estatico ' + p, r.status === 200, r.status);
     }
     const js = await request(port, '/js/main.js');
     expect('JS con tipo correcto', /javascript/.test(js.headers['content-type'] || ''), js.headers['content-type']);
 
+    const three = await request(port, '/vendor/three/three.module.min.js');
+    expect('Three.js local se sirve como JavaScript', three.status === 200 && /javascript/.test(three.headers['content-type'] || '') && three.body.includes('"170"'), three.status + ' ' + three.headers['content-type']);
+
     expect('/api desconocido = 404 JSON', (await request(port, '/api/nada')).status === 404);
     expect('ruta desconocida = 404', (await request(port, '/nada')).status === 404);
 
     // Ataques tipicos
-    for (const p of ['/../package.json', '/%2e%2e/package.json', '/..%2fpackage.json', '/js/../../backend/server.js', '/%00', '/.env', '/backend/server.js', '/package.json']) {
+    for (const p of ['/../package.json', '/%2e%2e/package.json', '/..%2fpackage.json', '/js/../../backend/server.js', '/%00', '/.env', '/backend/server.js', '/package.json', '/tests/run-all.js', '/node_modules/express/package.json', '/vendor/three/../../package.json', '/scripts/check.js']) {
       const r = await request(port, p);
       expect('bloquea ' + p, r.status >= 400 && !r.body.includes('"name": "jony"') && !r.body.includes('createApp'), r.status);
     }
     expect('Host falso = 421', (await request(port, '/', { host: 'evil.example.com' })).status === 421);
-    expect('POST = 405', (await request(port, '/api/health', { method: 'POST' })).status === 405);
+    expect('POST a la pagina = 405', (await request(port, '/', { method: 'POST' })).status === 405);
+    expect('POST a la API sin Origin = 403', (await request(port, '/api/health', { method: 'POST' })).status === 403);
     expect('DELETE = 405', (await request(port, '/', { method: 'DELETE' })).status === 405);
 
     // Limite de peticiones (120/min en /api)

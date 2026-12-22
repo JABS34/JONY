@@ -5,11 +5,13 @@ import * as sound from '../core/sound.js';
 
 const ACTIONS = [
   { label: 'Ver mi portafolio', hint: 'Proyectos, habilidades y certificados', phase: null, run: () => openModule('open-portfolio') },
+  { label: 'Hablarle por voz', hint: 'Activa el micrófono y di «Oye JONY»', phase: null, run: () => openModule('mic-toggle') },
   { label: 'Estado del sistema', hint: 'Módulos, servidor y errores', phase: null, run: () => openModule('open-diagnostics') },
-  { label: 'Organizar mi día', hint: 'Tareas, agenda y recordatorios', phase: 4, run: () => sayComingSoon('Organizar tu día', 4) },
+  { label: 'Organizar mi día', hint: 'Tareas, recordatorios, hábitos y calendario', phase: null, run: () => openModule('open-planner') },
+  { label: 'Buscar en mis cosas', hint: 'Tareas, notas, hábitos y portafolio', phase: null, run: () => openModule('open-search') },
   { label: 'Estudiar', hint: 'Resúmenes, quizzes y flashcards', phase: 5, run: () => sayComingSoon('El modo estudio', 5) },
   { label: 'Trabajar en un proyecto', hint: 'Código, diagramas y documentos', phase: 6, run: () => sayComingSoon('El trabajo con código y documentos', 6) },
-  { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', phase: 3, run: () => sayComingSoon('La conversación con IA', 3) },
+  { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', phase: null, run: () => openModule('start-chat') },
 ];
 
 export function init() {

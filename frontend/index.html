@@ -9,6 +9,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/core/base.css">
   <link rel="stylesheet" href="/css/core/hud.css">
+  <link rel="stylesheet" href="/css/voice/voice.css">
+  <link rel="stylesheet" href="/css/memory/memory.css">
+  <link rel="stylesheet" href="/css/planner/planner.css">
   <link rel="stylesheet" href="/css/core/boot.css">
   <link rel="stylesheet" href="/css/core/panels.css">
   <link rel="stylesheet" href="/css/core/responsive.css">
@@ -23,7 +26,12 @@
     <header class="topbar">
       <p class="wordmark">JONY</p>
       <div class="topbar-actions">
+        <button id="btn-focus" class="btn" type="button" aria-pressed="false">Concentración: apagada</button>
         <button id="btn-sound" class="btn" type="button" aria-pressed="false">Sonido: activado</button>
+        <button id="btn-planner" class="btn" type="button">Mi día</button>
+        <button id="btn-search" class="btn" type="button">Buscar</button>
+        <button id="btn-help" class="btn" type="button">Comandos</button>
+        <button id="btn-memory" class="btn" type="button">Memoria</button>
         <button id="btn-diag" class="btn" type="button">Diagnóstico</button>
       </div>
     </header>
@@ -40,6 +48,7 @@
 
       <section class="center" aria-label="JONY">
         <div id="core" class="core" aria-hidden="true">
+          <canvas id="core3d" class="core3d" hidden></canvas>
           <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
               <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
@@ -69,10 +78,14 @@
         <p id="jony-live" class="sr-only" role="status" aria-live="polite"></p>
 
         <form id="cmd-form" class="cmd" autocomplete="off">
+          <button id="btn-mic" class="btn btn-mic" type="button" data-state="off" aria-pressed="false" aria-label="Activar micrófono">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+          </button>
           <label class="sr-only" for="cmd-input">Orden para JONY</label>
           <input id="cmd-input" type="text" maxlength="200" placeholder="Escribe una orden, por ejemplo: ver portafolio" enterkeyhint="send">
           <button class="btn btn-primary" type="submit">Enviar</button>
         </form>
+        <p id="mic-status" class="mic-status" aria-live="off">Micrófono apagado</p>
       </section>
 
       <nav class="side side-right" aria-label="¿Qué quieres hacer hoy?">
@@ -99,6 +112,47 @@
     </header>
     <div id="diag-body" class="panel-body"></div>
   </section>
+
+  <section id="panel-help" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-help-title" hidden>
+    <header class="panel-head">
+      <h2 id="panel-help-title">Comandos de JONY</h2>
+      <button class="btn panel-close" type="button">Cerrar</button>
+    </header>
+    <div id="help-body" class="panel-body"></div>
+  </section>
+
+  <section id="panel-memory" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-memory-title" hidden>
+    <header class="panel-head">
+      <h2 id="panel-memory-title">Memoria y ajustes de JONY</h2>
+      <button class="btn panel-close" type="button">Cerrar</button>
+    </header>
+    <div id="memory-body" class="panel-body"></div>
+  </section>
+
+  <section id="panel-planner" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-planner-title" hidden>
+    <header class="panel-head">
+      <h2 id="panel-planner-title">Mi día</h2>
+      <button class="btn panel-close" type="button">Cerrar</button>
+    </header>
+    <div id="planner-tabs" class="tabs" role="tablist" aria-label="Secciones de la agenda"></div>
+    <div id="planner-body" class="panel-body" role="tabpanel"></div>
+  </section>
+
+  <section id="panel-search" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-search-title" hidden>
+    <header class="panel-head">
+      <h2 id="panel-search-title">Buscar en mis cosas</h2>
+      <button class="btn panel-close" type="button">Cerrar</button>
+    </header>
+    <div id="search-body" class="panel-body"></div>
+  </section>
+
+  <div id="alarm" class="alarm" role="alert" hidden>
+    <p id="alarm-text" class="alarm-text"></p>
+    <div class="alarm-actions">
+      <button id="alarm-snooze" class="btn" type="button">Posponer 10 min</button>
+      <button id="alarm-dismiss" class="btn btn-primary" type="button">Listo</button>
+    </div>
+  </div>
 
   <div id="boot" class="boot" role="status" aria-label="Iniciando JONY">
     <svg class="boot-ring" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">

@@ -36,13 +36,15 @@ for (const file of frontendJs) {
 }
 
 // 2) Imports relativos existen
-const importRe = /(?:import\s+(?:[^'"]*?from\s+)?|import\()\s*['"](\.{1,2}\/[^'"]+)['"]/g;
+const importRe = /(?:import\s+(?:[^'"]*?from\s+)?|import\()\s*['"]((?:\.{1,2}\/|\/)[^'"]+)['"]/g;
 for (const file of frontendJs) {
   const src = fs.readFileSync(file, 'utf8');
   let m;
   while ((m = importRe.exec(src))) {
     checks++;
-    const target = path.resolve(path.dirname(file), m[1]);
+    const target = m[1].startsWith('/')
+      ? path.join(ROOT, 'frontend', m[1]) // ruta absoluta del sitio (por ejemplo /vendor/...)
+      : path.resolve(path.dirname(file), m[1]);
     if (!fs.existsSync(target)) fail(file, 'importa un archivo que no existe: ' + m[1]);
   }
 }

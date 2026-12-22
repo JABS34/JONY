@@ -76,7 +76,8 @@ function render() {
   if (hadFocus) recheck.focus({ preventScroll: true });
 }
 
-function open() {
+function open(data) {
+  const called = Boolean(data && data.called);
   panels.open('panel-diag');
   render();
   if (unsubscribe) unsubscribe();
@@ -85,7 +86,7 @@ function open() {
   const failed = summary.filter((i) => i.status === 'error');
   say(failed.length
     ? 'Hay ' + failed.length + ' componente' + (failed.length > 1 ? 's' : '') + ' con fallos. El detalle está en pantalla.'
-    : 'Todo funciona correctamente.');
+    : 'Todo funciona correctamente.', { called });
 }
 
 export function init() {

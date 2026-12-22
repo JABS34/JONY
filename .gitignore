@@ -1,3 +1,11 @@
 node_modules/
 .env
 *.log
+
+backend/data/memory.json
+backend/data/memory.*.tmp
+backend/data/memory.da*.json
+
+backend/data/planner.json
+backend/data/planner.*.tmp
+backend/data/planner.da*.json
