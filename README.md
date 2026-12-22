@@ -1,4 +1,4 @@
-# JONY — asistente estilo JARVIS (Fases 1 a 4)
+# JONY — asistente estilo JARVIS (Fases 1 a 5)
 
 ## Cómo abrirlo en Windows
 1. Instala **Node.js LTS** desde https://nodejs.org (una sola vez).
@@ -56,6 +56,26 @@ Cosas que conviene saber:
 - La alarma suena y se dice en voz alta aunque estés en modo concentración (la pediste tú); si silenciaste a JONY, solo verás el aviso en pantalla.
 - Tus datos de agenda se guardan en `backend/data/planner.json`, solo en tu PC.
 
+## Estudio (Fase 5)
+Abre **Estudio** (botón de arriba) o dilo por voz. Materias: Redes, Desarrollo de software, UI/UX, Estadística y probabilidad, Ética profesional, y las libres que agregues.
+
+| Quieres… | Di o escribe… |
+|---|---|
+| Un quiz | «Hazme un quiz de redes», «Quiz de 10 preguntas de ética», «Quiz de redes sobre subredes» |
+| Tarjetas | «Tarjetas de UX»; luego «respuesta», «la sabía» o «no la sabía» |
+| Responder sin manos | Solo la letra: «la B». También «no sé», «repite la pregunta», «termina el quiz» |
+| Un resumen | «Resumen del modelo OSI» (necesita IA) o pega un texto en Estudio > Practicar > Resumen |
+| Medir tu tiempo | «Voy a estudiar redes», «Pausa el cronómetro», «Reanuda el estudio», «Terminé de estudiar» |
+| Ver cuánto llevas | «Cuánto he estudiado hoy», «Cuánto estudié ética esta semana» |
+| Estadística paso a paso | «Media de 4, 8, 6 y 5», «Combinaciones de 10 en 3», «Bayes 1%, 99%, 5%», «Binomial con 10 ensayos, probabilidad 0,5 y 3 éxitos» |
+
+Cosas que conviene saber:
+- Con IA, las preguntas se crean al momento y se revisan antes de mostrártelas. Si la IA falla o no tienes clave, salen del **banco local** (75 preguntas y 50 tarjetas en `backend/study/bank/`, puedes agregar las tuyas).
+- Las materias libres no tienen banco, así que sus preguntas necesitan la IA.
+- La IA puede equivocarse: contrasta con tus apuntes antes de un examen.
+- El cronómetro sigue contando aunque cierres JONY. Si lo olvidas encendido, guarda como máximo 6 horas.
+- Tu historial se guarda en `backend/data/study.json`, solo en tu PC.
+
 ## Privacidad de la voz
 Mientras el micrófono está encendido, Chrome/Edge envía el audio a su servicio de reconocimiento de voz
 para convertirlo en texto (necesita internet). JONY no guarda el audio y solo actúa cuando oye «Oye JONY».
@@ -63,7 +83,7 @@ Apaga el micrófono cuando no lo uses.
 
 ## Seguridad
 Servidor solo local (127.0.0.1), política de contenido estricta (sin scripts ni estilos en línea),
-solo métodos GET/HEAD, lista de hosts permitidos, límite de peticiones, sin `innerHTML`,
+la página solo se lee (GET/HEAD) y las escrituras exigen el mismo origen y JSON, lista de hosts permitidos, límite de peticiones, sin `innerHTML`,
 Three.js alojado localmente (sin CDN).
 
 Más detalle de carpetas en `docs/ESTRUCTURA.md`.

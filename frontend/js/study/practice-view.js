@@ -117,7 +117,7 @@ function sessionView({ session, last, handsFree }) {
 
   const { item, answered } = session;
   const progress = bar(session.index / session.total, 'Avance: ' + session.index + ' de ' + session.total);
-  const counter = el('p', { class: 'muted', text: (quiz ? 'Pregunta ' : 'Tarjeta ') + (session.index + 1) + ' de ' + session.total + ' · ' + session.correct + (quiz ? ' correctas' : ' sabidas') });
+  const counter = el('p', { class: 'muted', text: (quiz ? 'Pregunta ' : 'Tarjeta ') + (session.index + 1) + ' de ' + session.total + ' · ' + session.correct + (quiz ? (session.correct === 1 ? ' correcta' : ' correctas') : (session.correct === 1 ? ' sabida' : ' sabidas')) });
   const stop = button('Terminar', () => practice.stop(), { attrs: { 'data-key': 'pr-stop' } });
 
   if (quiz) {

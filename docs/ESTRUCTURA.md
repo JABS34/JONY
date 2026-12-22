@@ -71,6 +71,7 @@ Aparece sola en el panel "Comandos" y funciona escrita o por voz.
 - `npm run check` → sintaxis, imports, ids del HTML, JSON y reglas de seguridad.
 - `npm run smoke` → prueba el servidor y sus defensas.
 - `npm test` → todo lo anterior + `tests/` (voz, pantalla completa simulada, escena 3D).
+- `node tests/run-all.js study` → solo las pruebas cuyo nombre contiene «study».
 
 ## Pruebas (`tests/`)
 `unit/wake.test.js` (palabra de activación) · `unit/scene.test.js` (escena 3D con Three.js real) ·
@@ -109,3 +110,35 @@ Cada función de la agenda es un módulo aparte en `moduleLoader.js`: si uno fal
 ### Pruebas nuevas
 `unit/planner-logic.test.js` (fechas, títulos, rachas, resumen) · `unit/planner-store.test.js` (almacén) ·
 `integration/planner-api.test.js` (API, seguridad, buscador) · `runtime/planner.test.js` (página completa: voz/texto, alarma, panel, calendario).
+
+---
+## Fase 5: Estudio (`backend/study/`, `backend/routes/study.js`, `frontend/js/study/`)
+
+### Backend
+| Archivo | Qué hace | Si falla… |
+|---|---|---|
+| `backend/ai/task.js` | Peticiones puntuales a la IA (texto o JSON), con un reintento | «La IA respondió con un formato…» |
+| `backend/routes/helpers.js` | Cuerpos estrictos, límite de peticiones a la IA y errores comunes | Error 400/429 en estudio |
+| `backend/study/bank/*.json` | **Preguntas y tarjetas por materia** (edítalas aquí) | Aviso «se ignoraron N elementos» al arrancar |
+| `backend/study/bank.js` | Lee el banco y baraja | Quiz sin preguntas |
+| `backend/study/validate.js` | Reglas de preguntas y tarjetas (banco e IA) | Preguntas rechazadas |
+| `backend/study/generator.js` | IA primero, banco como respaldo; resúmenes | No genera quiz |
+| `backend/study/local-summary.js` | Resumen sin IA | Resumen local pobre |
+| `backend/study/store.js` | Materias libres, cronómetro, sesiones y resultados (`backend/data/study.json`) | Tiempo o resultados perdidos |
+
+### Frontend (`frontend/js/study/`)
+| Archivo | Qué hace |
+|---|---|
+| `study-panel.js` | Panel y pestañas (usa `core/tab-panel.js`, reutilizable) |
+| `practice.js` · `practice-view.js` | Práctica en curso (voz y clic) · su pantalla |
+| `session.js` | Motor del quiz y las tarjetas (puro) |
+| `parse.js` | Entender materia, tema, cantidad y respuestas habladas |
+| `summary.js` | Resúmenes |
+| `timer.js` · `time-view.js` · `totals.js` | Cronómetro · su pantalla · cuentas |
+| `stats-view.js` | Pestaña y órdenes de estadística |
+| `stats/` | Cálculos puros: `descriptive`, `counting`, `distributions`; `numbers` lee números y `ask` entiende la frase |
+
+`core/voice-capture.js` permite escuchar sin repetir «Oye JONY» mientras dura un quiz.
+
+### Pruebas nuevas
+`unit/study-stats.test.js` · `unit/study-logic.test.js` · `integration/study-api.test.js` · `runtime/study.test.js`
