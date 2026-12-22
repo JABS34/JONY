@@ -1,0 +1,50 @@
+/* Herramientas, gestos y presentacion. */
+.centered { justify-content: center; }
+.pomodoro { position: relative; width: min(280px, 100%); aspect-ratio: 1; margin: 4px auto; --phase: var(--cyan); }
+.pomodoro.short, .pomodoro.long { --phase: var(--ok); }
+.pomodoro.paused { --phase: var(--warn); }
+.ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 7; }
+.ring .track { stroke: rgba(53, 224, 255, 0.14); }
+.ring .fill { stroke: var(--phase); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.pomodoro-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; }
+.pomodoro .timer-face { color: var(--phase); font-size: clamp(2.6rem, 9vw, 3.6rem); }
+
+.calc { display: grid; gap: 12px; }
+.panel-body .calc-input { width: 100%; min-height: 60px; padding: 0 14px; text-align: right; font-size: 1.5rem; font-family: var(--font-display); font-variant-numeric: tabular-nums; background: rgba(2, 7, 13, 0.7); color: var(--ice); border: 1px solid var(--line); border-radius: 6px; }
+.keypad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.keypad .btn { min-height: 50px; font-size: 1.1rem; padding: 0; }
+.calc-history { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.calc-history li { overflow-wrap: anywhere; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.result-big { font-family: var(--font-display); font-size: 1.3rem; overflow-wrap: anywhere; }
+.confirm { border-color: var(--warn); }
+.backup-list { display: grid; gap: 10px; }
+
+.camera-box { display: grid; gap: 10px; justify-items: center; }
+.camera-preview { width: min(320px, 100%); border: 1px solid var(--line-strong); border-radius: 8px; transform: scaleX(-1); background: #000; }
+.gesture-help { margin: 0; display: grid; gap: 10px; }
+.gesture-help dt { color: var(--cyan); }
+.gesture-help dd { margin: 0; color: var(--muted); }
+
+.present { position: fixed; inset: 0; z-index: 150; display: grid; grid-template-rows: 1fr auto; background: radial-gradient(ellipse at 50% 38%, rgba(10, 42, 64, 0.86) 0%, rgba(2, 7, 13, 0.94) 75%); }
+.present-slide { min-height: 0; overflow: auto; display: grid; align-items: center; padding: clamp(24px, 6vw, 96px); perspective: 1400px; }
+.slide { width: 100%; max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(12px, 2vw, 24px); animation: slide-3d 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.slide.back { animation-name: slide-3d-back; }
+@keyframes slide-3d { from { opacity: 0; transform: translateX(90px) rotateY(-18deg); } }
+@keyframes slide-3d-back { from { opacity: 0; transform: translateX(-90px) rotateY(18deg); } }
+.slide h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 4.4vw, 3.4rem); line-height: 1.15; color: var(--cyan); text-wrap: balance; overflow-wrap: anywhere; }
+.slide p { font-size: clamp(1.05rem, 2.1vw, 1.7rem); line-height: 1.45; overflow-wrap: anywhere; }
+.slide.cover { text-align: center; }
+.slide.cover h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); }
+.slide-subtitle { color: var(--muted); }
+.slide-sub { font-family: var(--font-display); color: var(--ok); }
+.slide-bullet { padding-left: 1.2em; position: relative; }
+.slide-bullet::before { content: ""; position: absolute; left: 0.2em; top: 0.6em; width: 0.4em; height: 0.4em; border-radius: 50%; background: var(--cyan); }
+.present-controls { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.present-track { position: absolute; left: 0; right: 0; top: -2px; height: 3px; }
+.present-track span { display: block; height: 100%; width: 0; background: var(--cyan); transition: width 0.4s ease-out; }
+.present-controls .spacer { flex: 1; }
+@media (max-width: 560px) { .present-controls { gap: 8px; padding: 10px; } .present-controls #present-time { display: none; } }
+@media (prefers-reduced-motion: reduce) { .slide, .slide.back { animation: none; } .ring .fill, .present-track span { transition: none; } }
+/* Al presentar solo queda el nucleo 3D de fondo. */
+body.presenting :is(.topbar, .side, .center > :not(.core)) { visibility: hidden; }

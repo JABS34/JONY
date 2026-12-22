@@ -15,10 +15,12 @@ const { StudyStore } = require('./study/store');
 const { createStudyRouter } = require('./routes/study');
 const { createDocsRouter } = require('./routes/docs');
 const { createCodeRouter } = require('./routes/code');
+const { BackupStore } = require('./backup/store');
+const { createBackupRouter, importParser } = require('./routes/backup');
 const { createAiTask } = require('./ai/task');
 const { createAiLimiter } = require('./routes/helpers');
 
-// options (solo para pruebas): { ai: {...}, memoryFile, plannerFile, studyFile, store, planner, study }
+// options (solo para pruebas): { ai: {...}, memoryFile, plannerFile, studyFile, backupDir, store, planner, study }
 function createApp(options = {}) {
   const app = express();
   app.disable('x-powered-by');
@@ -28,6 +30,9 @@ function createApp(options = {}) {
   const chat = createChatService({ ai, store, userName: config.USER_NAME });
   const planner = options.planner || new PlannerStore(options.plannerFile || config.PLANNER_FILE);
   const study = options.study || new StudyStore(options.studyFile || config.STUDY_FILE);
+  // Con archivos de prueba, los respaldos van junto a ellos y nunca a backend/data.
+  const backupDir = options.backupDir || (options.plannerFile ? options.plannerFile.replace(/\.json$/, '') + '-respaldos' : config.BACKUP_DIR);
+  const backups = new BackupStore(backupDir, { memory: store, planner, study });
   const task = createAiTask({ ai, store });
   const aiLimiter = createAiLimiter(); // compartido por estudio, documentos, codigo y diagramas
   app.locals.store = store;
@@ -36,6 +41,7 @@ function createApp(options = {}) {
 
   applySecurity(app);
 
+  app.use('/api/backup/import', importParser);
   app.use('/api', express.json({ limit: '16kb', strict: true }));
   app.use('/api', healthRoute);
   app.use('/api', portfolioRoute);
@@ -46,6 +52,7 @@ function createApp(options = {}) {
   app.use('/api', createStudyRouter({ study, task, aiLimiter }));
   app.use('/api', createDocsRouter({ task, aiLimiter }));
   app.use('/api', createCodeRouter({ task, aiLimiter }));
+  app.use('/api', createBackupRouter({ backups }));
   app.use('/api', (req, res) => res.status(404).json({ error: 'No encontrado' }));
 
   app.use(

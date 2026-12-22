@@ -55,7 +55,7 @@ function expect(name, cond, extra = '') {
     expect('portfolio 200', pf.status === 200, pf.status);
     expect('portfolio tiene listas', Array.isArray(pfJson.skills) && Array.isArray(pfJson.projects));
 
-    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/core/core3d.js', '/js/voice/voice-controller.js', '/js/voice/wake.js', '/js/modules/help.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css', '/css/voice/voice.css', '/js/study/study-panel.js', '/css/study/study.css', '/js/docs/docs-panel.js', '/js/code/code-panel.js', '/css/docs/docs.css']) {
+    for (const p of ['/js/main.js', '/js/core/boot.js', '/js/core/core3d.js', '/js/voice/voice-controller.js', '/js/voice/wake.js', '/js/modules/help.js', '/js/modules/diagnostics.js', '/js/portfolio/portfolio.js', '/css/core/hud.css', '/css/voice/voice.css', '/js/study/study-panel.js', '/css/study/study.css', '/js/docs/docs-panel.js', '/js/code/code-panel.js', '/css/docs/docs.css', '/js/tools/tools-panel.js', '/js/present/present.js', '/js/gestures/gestures.js', '/css/tools/tools.css']) {
       const r = await request(port, p);
       expect('estatico ' + p, r.status === 200, r.status);
     }

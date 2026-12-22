@@ -7,6 +7,7 @@ import * as draft from './draft.js';
 import * as dictation from './dictation.js';
 import * as docsApi from './api.js';
 import { exportDraft } from './export.js';
+import { presentDraft } from '../present/present.js';
 import { countWords } from './model.js';
 import { splitByBytes } from './chunks.js';
 
@@ -74,6 +75,7 @@ export function render() {
     el('div', { class: 'row-actions' }, [
       button('Descargar Word', () => exportDraft('docx'), { primary: true, attrs: { 'data-key': 'doc-docx' } }),
       button('Descargar PDF', () => exportDraft('pdf'), { attrs: { 'data-key': 'doc-pdf' } }),
+      button('Presentar', () => presentDraft(), { attrs: { 'data-key': 'doc-present' } }),
     ]),
     d.format === 'uleam' ? el('p', { class: 'muted', text: 'Los datos de la portada están en la pestaña «Tarea ULEAM».' }) : null,
     el('details', { class: 'more' }, [

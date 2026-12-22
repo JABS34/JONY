@@ -46,7 +46,7 @@ async function scenario({ tag, serverUp }) {
   d.getElementById('btn-diag').click(); await sleep(200);
   r.ok(tag + ': diagnostico abre', !d.getElementById('panel-diag').hidden);
   const rows = [...d.querySelectorAll('#diag-body tbody tr')].map((x) => x.textContent);
-  r.ok(tag + ': diagnostico lista 34 componentes', rows.length === 34, rows.length);
+  r.ok(tag + ': diagnostico lista 41 componentes', rows.length === 41, rows.length);
   const warns = rows.filter((x) => x.includes('Aviso')).length;
   r.ok(tag + ': 4 avisos esperados (sonido, particulas, nucleo 3D, IA sin clave)', warns === 4, warns);
   r.ok(tag + ': diagnostico nombra archivos', d.getElementById('diag-body').textContent.includes('frontend/js/core/core3d.js'));

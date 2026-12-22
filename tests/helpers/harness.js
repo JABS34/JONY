@@ -116,7 +116,7 @@ async function openPage({ reduced = true, serverUp = true, recognition = true, s
       d.getElementById('cmd-input').value = text;
       d.getElementById('cmd-form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
     },
-    close: async () => { w.close(); await new Promise((r) => server.close(r)); fs.rmSync(file, { force: true }); fs.rmSync(plannerFile, { force: true }); fs.rmSync(studyFile, { force: true }); },
+    close: async () => { w.close(); await new Promise((r) => server.close(r)); fs.rmSync(file, { force: true }); fs.rmSync(plannerFile, { force: true }); fs.rmSync(studyFile, { force: true }); fs.rmSync(plannerFile.replace('.json', '-respaldos'), { recursive: true, force: true }); },
   };
 }
 

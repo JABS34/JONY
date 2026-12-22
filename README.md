@@ -1,4 +1,4 @@
-# JONY — asistente estilo JARVIS (Fases 1 a 6)
+# JONY — asistente estilo JARVIS (Fases 1 a 7)
 
 ## Cómo abrirlo en Windows
 1. Instala **Node.js LTS** desde https://nodejs.org (una sola vez).
@@ -112,6 +112,28 @@ Abre **Código** (botón de arriba) o di «Modo programador».
 - «Buscar errores» incluye una revisión rápida sin IA (cierres que faltan, `=` por `==`, claves escritas en el código, inyección SQL…). Es una ayuda, no un compilador. Explicar y mejorar sí necesitan la IA.
 - JONY no ejecuta tu código. Quita contraseñas antes de pegarlo.
 - Los diagramas escritos por pasos no necesitan IA: un paso por línea, y las decisiones así: `¿Hay stock? sí: Vender; no: Avisar`. Si una rama nombra un paso que ya existe, vuelve a él.
+
+## Herramientas (Fase 7)
+Abre **Herramientas** (botón de arriba) o dilo por voz.
+
+| Quieres… | Di o escribe… |
+|---|---|
+| Un pomodoro | «Inicia un pomodoro», «Pomodoro de 40 minutos con descanso de 10» |
+| Controlarlo | «Cuánto falta», «Pausa el pomodoro», «Salta el descanso», «Termina el pomodoro» |
+| Hacer cuentas | «Cuánto es 15 por ciento de 80», «Raíz cuadrada de 144 más 5», «Eso por 2» |
+| Convertir | «Convierte 5 millas a kilómetros», «Cuántos gramos son 3 libras», «255 a binario», «FF de hexadecimal a decimal» |
+| Presentar | «Modo presentación» (usa tu documento; cada «# título» es una diapositiva), «Presenta mi portafolio» |
+| Pasar diapositivas | «Siguiente», «Anterior», «Diapositiva 3», «Termina la presentación» (sin repetir «Oye JONY»). También flechas, clic y gestos |
+| Usar gestos | «Activa los gestos», «Apaga la cámara» |
+| Respaldar | «Haz un respaldo», «Restaura el último respaldo» y luego «Sí, restaura» |
+
+**Gestos:** desliza la mano a la izquierda (siguiente) o a la derecha (anterior), súbela o bájala para desplazar un panel, y tapa la cámara un segundo para que JONY se calle y cierre el panel.
+
+Cosas que conviene saber:
+- **Cámara:** la imagen se reduce a 32 × 24 puntos y se analiza en tu navegador. No se graba ni se envía. JONY detecta el movimiento, no reconoce manos: otra persona moviéndose detrás también puede activar un gesto. Funciona mejor con fondo quieto y buena luz.
+- **Respaldos:** se guardan los últimos 20 en `backend/data/respaldos`. Incluyen agenda, recuerdos y estudio; no incluyen la clave de la IA ni los borradores de documentos. Antes de restaurar se guarda una copia automática, así que puedes arrepentirte. Para pasar tus datos a otra computadora, descarga uno y usa «Restaurar desde un archivo».
+- El pomodoro avisa solo mientras la página está abierta. Si termina con JONY cerrado, te espera en pausa.
+- El conversor no incluye monedas, porque necesitaría un servicio de internet.
 
 ## Privacidad de la voz
 Mientras el micrófono está encendido, Chrome/Edge envía el audio a su servicio de reconocimiento de voz

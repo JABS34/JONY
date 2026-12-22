@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/css/planner/planner.css">
   <link rel="stylesheet" href="/css/study/study.css">
   <link rel="stylesheet" href="/css/docs/docs.css">
+  <link rel="stylesheet" href="/css/tools/tools.css">
   <link rel="stylesheet" href="/css/core/boot.css">
   <link rel="stylesheet" href="/css/core/panels.css">
   <link rel="stylesheet" href="/css/core/responsive.css">
@@ -34,6 +35,7 @@
         <button id="btn-study" class="btn" type="button">Estudio</button>
         <button id="btn-docs" class="btn" type="button">Documentos</button>
         <button id="btn-code" class="btn" type="button">Código</button>
+        <button id="btn-tools" class="btn" type="button">Herramientas</button>
         <button id="btn-search" class="btn" type="button">Buscar</button>
         <button id="btn-help" class="btn" type="button">Comandos</button>
         <button id="btn-memory" class="btn" type="button">Memoria</button>
@@ -49,6 +51,8 @@
           <div><dt>Componentes</dt><dd id="stat-components" data-state="warn">Comprobando…</dd></div>
           <div><dt>Servidor</dt><dd id="stat-server" data-state="warn">Comprobando…</dd></div>
           <div id="stat-study-row" hidden><dt>Estudiando</dt><dd id="stat-study" data-state="ok"></dd></div>
+          <div id="stat-pomodoro-row" hidden><dt>Pomodoro</dt><dd id="stat-pomodoro" data-state="ok"></dd></div>
+          <div id="stat-camera-row" hidden><dt>Cámara y gestos</dt><dd id="stat-camera" data-state="ok"></dd></div>
         </dl>
       </section>
 
@@ -177,6 +181,28 @@
     </header>
     <div id="code-tabs" class="tabs" role="tablist" aria-label="Secciones de código"></div>
     <div id="code-body" class="panel-body" role="tabpanel" tabindex="-1"></div>
+  </section>
+
+  <section id="panel-tools" class="panel panel-wide" role="dialog" aria-modal="true" aria-labelledby="panel-tools-title" hidden>
+    <header class="panel-head">
+      <h2 id="panel-tools-title">Herramientas</h2>
+      <button class="btn panel-close" type="button">Cerrar</button>
+    </header>
+    <div id="tools-tabs" class="tabs" role="tablist" aria-label="Secciones de herramientas"></div>
+    <div id="tools-body" class="panel-body" role="tabpanel" tabindex="-1"></div>
+  </section>
+
+  <section id="present" class="present" role="dialog" aria-modal="true" aria-label="Presentación" hidden>
+    <div id="present-slide" class="present-slide" aria-live="polite"></div>
+    <div class="present-controls">
+      <div class="present-track" aria-hidden="true"><span id="present-bar"></span></div>
+      <button id="present-prev" class="btn" type="button">Anterior</button>
+      <button id="present-next" class="btn btn-primary" type="button">Siguiente</button>
+      <p id="present-count"></p>
+      <span class="spacer"></span>
+      <p id="present-time" class="muted">00:00:00</p>
+      <button id="present-exit" class="btn" type="button">Salir</button>
+    </div>
   </section>
 
   <div id="alarm" class="alarm" role="alert" hidden>

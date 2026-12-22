@@ -15,3 +15,5 @@ backend/data/study.*.tmp
 backend/data/study.da*.json
 
 JONY-fase*.zip
+
+backend/data/respaldos/

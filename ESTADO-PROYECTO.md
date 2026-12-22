@@ -1,7 +1,7 @@
 # Estado del proyecto JONY
 
-**Último punto completado:** Fase 6 (documentos, código y diagramas), construida y probada.
-**Siguiente paso:** Fase 7 (HUD y extras).
+**Último punto completado:** Fase 7 (HUD y extras), construida y probada.
+**Siguiente paso:** Fase 8 (revisión final).
 
 | Fase | Estado |
 |---|---|
@@ -11,8 +11,8 @@
 | 4. Agenda | Hecha |
 | 5. Estudio | Hecha |
 | 6. Documentos y código | Hecha |
-| 7. HUD y extras | Siguiente |
-| 8. Revisión final | Pendiente |
+| 7. HUD y extras | Hecha |
+| 8. Revisión final | Siguiente |
 
 ## Cómo retomar
 1. `npm install` y `npm test` (todo debe salir en verde).
@@ -24,3 +24,4 @@
 - La IA real: las pruebas usan un servidor que la imita, porque aquí no hay clave.
 - El 3D se vio en un Chromium sin tarjeta gráfica; el rendimiento en tu PC puede ser distinto.
 - Los Word se abrieron con LibreOffice, no con Microsoft Word.
+- Los gestos se probaron en Chromium con un video simulado de una mano, no con una cámara real.

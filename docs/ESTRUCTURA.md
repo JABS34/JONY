@@ -175,3 +175,33 @@ También: `core/download.js` (descargas), `css/docs/docs.css` y `vendor/pdfjs/` 
 
 ### Pruebas nuevas
 `unit/docs-logic.test.js` · `unit/code-logic.test.js` · `integration/docs-api.test.js` · `runtime/docs.test.js`
+
+---
+## Fase 7: HUD y extras
+
+### Backend
+| Archivo | Qué hace | Si falla… |
+|---|---|---|
+| `backend/backup/store.js` | Crea, revisa y restaura respaldos (`backend/data/respaldos/`) | «Ese archivo no es un respaldo…» |
+| `backend/routes/backup.js` | API `/api/backup`; solo importar admite hasta 6 MB | Error 400/404/413 |
+
+### Herramientas (`frontend/js/tools/`)
+| Archivo | Qué hace |
+|---|---|
+| `tools-panel.js` | Panel y pestañas |
+| `pomodoro.js` · `pomodoro-view.js` · `pomodoro-logic.js` | Reloj y órdenes · pantalla · fases (puro) |
+| `calc-view.js` · `calc/parser.js` · `calc/words.js` | Pantalla y orden · resolver sin `eval` · de frase a expresión |
+| `convert-view.js` · `convert.js` | Pantalla y orden · unidades y bases (puro) |
+| `backup.js` · `backup-view.js` | Órdenes con confirmación · pantalla |
+
+### Presentación y gestos
+| Archivo | Qué hace |
+|---|---|
+| `present/present.js` · `present/slides.js` | Diapositivas en pantalla · de documento o portafolio a diapositivas |
+| `gestures/gestures.js` · `gestures-view.js` | Encender, apagar y qué hace cada gesto · pantalla |
+| `gestures/camera.js` · `gestures/detector.js` | Cámara reducida a 32 × 24 en gris · detector de movimiento (puro) |
+
+Estilos: `css/tools/tools.css`.
+
+### Pruebas nuevas
+`unit/tools-logic.test.js` · `integration/backup-api.test.js` · `runtime/tools.test.js`

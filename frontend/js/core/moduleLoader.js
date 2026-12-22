@@ -30,6 +30,13 @@ export const MANIFEST = [
   { id: 'docs-panel',    name: 'Documentos (panel)', path: 'frontend/js/docs/docs-panel.js',     load: () => import('../docs/docs-panel.js') },
   { id: 'dictation',     name: 'Dictado y descargas', path: 'frontend/js/docs/dictation.js',     load: () => import('../docs/dictation.js') },
   { id: 'code-panel',    name: 'Código y diagramas', path: 'frontend/js/code/code-panel.js',     load: () => import('../code/code-panel.js') },
+  { id: 'tools-panel',   name: 'Herramientas (panel)', path: 'frontend/js/tools/tools-panel.js', load: () => import('../tools/tools-panel.js') },
+  { id: 'pomodoro',      name: 'Pomodoro',         path: 'frontend/js/tools/pomodoro.js',        load: () => import('../tools/pomodoro.js') },
+  { id: 'calculator',    name: 'Calculadora',      path: 'frontend/js/tools/calc-view.js',       load: () => import('../tools/calc-view.js') },
+  { id: 'converter',     name: 'Conversor',        path: 'frontend/js/tools/convert-view.js',    load: () => import('../tools/convert-view.js') },
+  { id: 'backup',        name: 'Respaldo',         path: 'frontend/js/tools/backup.js',          load: () => import('../tools/backup.js') },
+  { id: 'present',       name: 'Presentación',     path: 'frontend/js/present/present.js',       load: () => import('../present/present.js') },
+  { id: 'gestures',      name: 'Gestos',           path: 'frontend/js/gestures/gestures.js',     load: () => import('../gestures/gestures.js') },
 ];
 
 export async function loadAll(log, progress) {

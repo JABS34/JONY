@@ -98,6 +98,11 @@ class PlannerStore {
     return this.db.read();
   }
 
+  // Cambia todo por los datos de un respaldo (ya revisados).
+  replace(raw) {
+    return this.db.mutate((data) => { Object.assign(data, normalize(raw)); });
+  }
+
   // ---- Tareas ----
   addTask({ title, due = null, time = null }) {
     return this.db.mutate((data) => {

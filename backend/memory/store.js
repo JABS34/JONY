@@ -155,6 +155,11 @@ class MemoryStore {
     return run;
   }
 
+  // Cambia todo por los datos de un respaldo (ya revisados).
+  replace(raw) {
+    return this.mutate((data) => { Object.assign(data, normalize(raw)); });
+  }
+
   addFact(rawText) {
     return this.mutate((data) => {
       if (typeof rawText !== 'string') throw new MemoryError('invalid');
@@ -215,4 +220,4 @@ class MemoryStore {
   }
 }
 
-module.exports = { MemoryStore, MemoryError, LIMITS };
+module.exports = { MemoryStore, MemoryError, LIMITS, normalize };

@@ -31,6 +31,8 @@ export async function refresh() {
   return current;
 }
 
+bus.on('data-restored', refresh);
+
 export async function update(patch) {
   const json = await api.send('PUT', '/api/settings', patch);
   current = { ...current, ...json, loaded: true };

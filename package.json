@@ -1,7 +1,7 @@
 {
   "name": "jony",
-  "version": "6.0.0",
-  "description": "JONY - asistente web estilo JARVIS (Fase 6: documentos en Word y PDF, resumen de archivos, modo programador y diagramas)",
+  "version": "7.0.0",
+  "description": "JONY - asistente web estilo JARVIS (Fase 7: pomodoro, calculadora, conversor, presentacion, gestos y respaldo)",
   "private": true,
   "main": "backend/server.js",
   "scripts": {

@@ -93,6 +93,11 @@ class StudyStore {
     return this.view(await this.db.read());
   }
 
+  // Cambia todo por los datos de un respaldo (ya revisados).
+  replace(raw) {
+    return this.db.mutate((data) => { Object.assign(data, normalize(raw)); });
+  }
+
   async subject(id) {
     return allSubjects(await this.db.read()).find((s) => s.id === id) || null;
   }

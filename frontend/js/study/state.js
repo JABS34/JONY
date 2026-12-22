@@ -28,6 +28,8 @@ export function load(force = false) {
   return loading;
 }
 
+bus.on('data-restored', () => load(true).catch(() => {}));
+
 export function activeSeconds() {
   const a = data.active;
   if (!a) return 0;
