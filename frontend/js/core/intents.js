@@ -13,7 +13,7 @@ const intents = [];
 const ids = new Set();
 let fallback = null;
 
-// Lo que pasa cuando ninguna orden coincide (la IA se registra aqui en la Fase 3).
+// Lo que pasa cuando ninguna orden coincide (la IA se registra aqui).
 export function setFallback(fn) {
   fallback = typeof fn === 'function' ? fn : null;
 }

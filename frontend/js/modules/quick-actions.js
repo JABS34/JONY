@@ -4,22 +4,23 @@ import { say, openModule } from '../core/assistant.js';
 import * as sound from '../core/sound.js';
 
 const ACTIONS = [
-  { label: 'Ver mi portafolio', hint: 'Proyectos, habilidades y certificados', phase: null, run: () => openModule('open-portfolio') },
-  { label: 'Hablarle por voz', hint: 'Activa el micrófono y di «Oye JONY»', phase: null, run: () => openModule('mic-toggle') },
-  { label: 'Estado del sistema', hint: 'Módulos, servidor y errores', phase: null, run: () => openModule('open-diagnostics') },
-  { label: 'Organizar mi día', hint: 'Tareas, recordatorios, hábitos y calendario', phase: null, run: () => openModule('open-planner') },
-  { label: 'Buscar en mis cosas', hint: 'Tareas, notas, hábitos y portafolio', phase: null, run: () => openModule('open-search') },
-  { label: 'Estudiar', hint: 'Quizzes, tarjetas, resúmenes y estadística', phase: null, run: () => openModule('open-study') },
-  { label: 'Trabajar en documentos', hint: 'Resumir PDF y Word, dictar y tareas ULEAM', phase: null, run: () => openModule('open-docs') },
-  { label: 'Programar', hint: 'Explicar, corregir código y hacer diagramas', phase: null, run: () => openModule('open-code') },
-  { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', phase: null, run: () => openModule('start-chat') },
+  { label: 'Ver mi portafolio', hint: 'Proyectos, habilidades y certificados', run: () => openModule('open-portfolio') },
+  { label: 'Hablarle por voz', hint: 'Activa el micrófono y di «Oye JONY»', run: () => openModule('mic-toggle') },
+  { label: 'Estado del sistema', hint: 'Módulos, servidor y errores', run: () => openModule('open-diagnostics') },
+  { label: 'Organizar mi día', hint: 'Tareas, recordatorios, hábitos y calendario', run: () => openModule('open-planner') },
+  { label: 'Buscar en mis cosas', hint: 'Tareas, notas, hábitos y portafolio', run: () => openModule('open-search') },
+  { label: 'Estudiar', hint: 'Quizzes, tarjetas, resúmenes y estadística', run: () => openModule('open-study') },
+  { label: 'Trabajar en documentos', hint: 'Resumir PDF y Word, dictar y tareas ULEAM', run: () => openModule('open-docs') },
+  { label: 'Programar', hint: 'Explicar, corregir código y hacer diagramas', run: () => openModule('open-code') },
+  { label: 'Usar las herramientas', hint: 'Pomodoro, calculadora, conversor y respaldo', run: () => openModule('open-tools') },
+  { label: 'Conversar con JONY', hint: 'Preguntas libres con IA', run: () => openModule('start-chat') },
 ];
 
 export function init() {
   const list = byId('quick-list');
   list.replaceChildren();
   for (const action of ACTIONS) {
-    const tag = el('span', { class: 'action-tag' + (action.phase ? '' : ' ready'), text: action.phase ? 'Fase ' + action.phase : 'Listo' });
+    const tag = el('span', { class: 'action-tag ready', text: 'Listo' });
     const button = el(
       'button',
       {

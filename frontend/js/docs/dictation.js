@@ -57,7 +57,7 @@ export function readAloud() {
 export function init() {
   registerIntent({
     id: 'dictation-start', group: 'Documentos', title: 'Dictar un documento', priority: 47, maxWords: 14,
-    patterns: [/^(?:(?:empieza|empezar|quiero|voy|vamos|inicia|iniciar)(?: a)? )?(?:dictar|dictado|dictarte|toma nota de lo que dicto)\b/, /^(?:escribe|escribir) (?:lo que (?:digo|te dicto)|un documento)\b/],
+    patterns: [/^(?:(?:empieza|empezar|quiero|voy|vamos|inicia|iniciar)(?: a| el| un)? )?(?:dictar|dictado|dictarte|toma nota de lo que dicto)\b/, /^(?:escribe|escribir) (?:lo que (?:digo|te dicto)|un documento)\b/],
     examples: ['Quiero dictar un documento', 'Empieza el dictado'],
     run: ({ text, called }) => {
       const named = /\b(?:llamado|titulado|con t[ií]tulo|que se llame)\s+(.+)$/i.exec(text);

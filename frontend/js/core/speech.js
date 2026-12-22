@@ -1,4 +1,4 @@
-// Voz de JONY (sintesis del navegador). La escucha por microfono llega en la Fase 2.
+// Voz de JONY (sintesis del navegador). La escucha por microfono esta en js/voice/.
 import { bus } from './bus.js';
 import * as sound from './sound.js';
 import { splitForSpeech } from './text-chunks.js';

@@ -61,7 +61,7 @@ registerIntent({
 ```
 Aparece sola en el panel "Comandos" y funciona escrita o por voz.
 
-## Cómo agregar un módulo en las próximas fases
+## Cómo agregar un módulo
 1. Crear `frontend/js/modules/<nombre>.js` que exporte `init()`.
 2. Añadir una línea en `MANIFEST` de `js/core/moduleLoader.js`.
 3. Aparecerá solo en el diagnóstico, con su archivo y su estado.
@@ -205,3 +205,8 @@ Estilos: `css/tools/tools.css`.
 
 ### Pruebas nuevas
 `unit/tools-logic.test.js` · `integration/backup-api.test.js` · `runtime/tools.test.js`
+
+---
+## Fase 8: revisión final
+- `scripts/commands-doc.js` (`npm run comandos`): escribe en el README la lista de comandos a partir del registro real.
+- `runtime/commands.test.js`: comprueba que cada ejemplo llega a su propia orden, que las preguntas normales no se confunden con órdenes y que la lista del README está al día. **Si agregas una orden, ejecuta `npm run comandos`.**

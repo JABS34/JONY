@@ -60,7 +60,7 @@ function cancel() {
 }
 
 export function render() {
-  const picker = el('input', { class: 'sr-only', attrs: { type: 'file', id: 'doc-file', accept: '.pdf,.docx,.txt,.md', tabindex: -1 }, on: { change: () => { if (picker.files[0]) load(picker.files[0]); } } });
+  const picker = el('input', { class: 'sr-only', attrs: { type: 'file', id: 'doc-file', 'aria-label': 'Archivo para resumir', accept: '.pdf,.docx,.txt,.md', tabindex: -1 }, on: { change: () => { if (picker.files[0]) load(picker.files[0]); } } });
   const zone = el('div', {
     class: 'dropzone',
     on: {

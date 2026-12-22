@@ -14,7 +14,8 @@ let bundleCache = null;
 function bundle() {
   if (!bundleCache) {
     bundleCache = esbuild.buildSync({
-      entryPoints: [path.join(FRONT, 'js/main.js')],
+      // La pagina real, mas una ventana al registro de ordenes solo para las pruebas.
+      stdin: { contents: "import './main.js'; import * as intents from './core/intents.js'; window.__INTENTS__ = intents;", resolveDir: path.join(FRONT, 'js') },
       bundle: true, format: 'iife', write: false, target: 'es2020', external: ['/vendor/*'],
     }).outputFiles[0].text;
   }

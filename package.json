@@ -1,7 +1,7 @@
 {
   "name": "jony",
-  "version": "7.0.0",
-  "description": "JONY - asistente web estilo JARVIS (Fase 7: pomodoro, calculadora, conversor, presentacion, gestos y respaldo)",
+  "version": "8.0.0",
+  "description": "JONY - asistente web personal estilo JARVIS, controlado por voz",
   "private": true,
   "main": "backend/server.js",
   "scripts": {
@@ -9,6 +9,7 @@
     "dev": "node --watch backend/server.js",
     "check": "node scripts/check.js",
     "smoke": "node scripts/smoke.js",
+    "comandos": "node scripts/commands-doc.js",
     "test": "node scripts/check.js && node scripts/smoke.js && node tests/run-all.js"
   },
   "engines": {

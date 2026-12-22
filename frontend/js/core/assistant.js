@@ -80,10 +80,6 @@ export function echoUser(text, source = 'text') {
   if (history.length > 100) history.shift();
 }
 
-export function sayComingSoon(name, phase, opts) {
-  return say(name + ' llega en la Fase ' + phase + '. Por ahora puedo mostrarte tu portafolio o el estado del sistema.', opts);
-}
-
 // Abre un modulo por evento; si el modulo no cargo, avisa en vez de quedarse callado.
 export function openModule(eventName, data) {
   if (bus.has(eventName)) {

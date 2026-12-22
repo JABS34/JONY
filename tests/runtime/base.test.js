@@ -10,7 +10,7 @@ async function scenario({ tag, serverUp }) {
   const esc = () => d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   r.ok(tag + ': arranca', w.__JONY_READY__ === true, 'no arranco en 15s');
   r.ok(tag + ': boot removido y sin pantalla de error', !d.getElementById('boot') && d.getElementById('fatal').hidden);
-  r.ok(tag + ': 9 botones rapidos', d.querySelectorAll('#quick-list button').length === 9, d.querySelectorAll('#quick-list button').length);
+  r.ok(tag + ': 10 botones rapidos', d.querySelectorAll('#quick-list button').length === 10, d.querySelectorAll('#quick-list button').length);
   await sleep(150);
   r.ok(tag + ': saludo completo con nombre', /Soy JONY\. ¿Qué se le ofrece hoy\?$/.test(p.say()) && p.say().includes('Jonathan'), p.say());
   r.ok(tag + ': estado del servidor', d.getElementById('stat-server').textContent === (serverUp ? 'En línea' : 'Sin conexión'));

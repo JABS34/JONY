@@ -1,6 +1,7 @@
 /* Estudio: formularios, quiz, tarjetas, cronometro y estadistica. Tambien los usan los paneles de documentos y codigo. */
 .panel-wide { width: min(760px, 100vw); }
-.panel-body:focus { outline: none; }
+.panel-body:focus:not(:focus-visible) { outline: none; }
+.panel-body:focus-visible { outline: 1px solid var(--line-strong); outline-offset: -3px; }
 
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; align-items: end; }
 .field { display: grid; gap: 6px; min-width: 0; }

@@ -2,7 +2,7 @@
 export const CONFIG = Object.freeze({
   assistantName: 'JONY',
   userName: 'Jonathan',
-  version: '7.0.0 (Fase 7)',
+  version: '8.0.0',
   bootMinMs: 2600,       // duracion minima de la animacion de arranque
   bootMaxMs: 8000,       // si algo tarda mas, el arranque sigue igual
   moduleTimeoutMs: 5000, // maximo por modulo

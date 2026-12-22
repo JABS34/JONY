@@ -6,7 +6,7 @@ import * as backup from './backup.js';
 export function render({ rerender }) {
   const s = backup.get();
   if (!s.list) { backup.load().then(rerender, (err) => { s.list = []; s.error = err.message; rerender(); }); }
-  const picker = el('input', { class: 'sr-only', attrs: { type: 'file', id: 'backup-file', accept: '.json', tabindex: -1 }, on: { change: () => { if (picker.files[0]) backup.readBackupFile(picker.files[0]); } } });
+  const picker = el('input', { class: 'sr-only', attrs: { type: 'file', id: 'backup-file', 'aria-label': 'Archivo de respaldo', accept: '.json', tabindex: -1 }, on: { change: () => { if (picker.files[0]) backup.readBackupFile(picker.files[0]); } } });
   const lock = s.busy ? { disabled: '' } : {};
   return [
     el('p', { text: 'Un respaldo guarda tu agenda, tus recuerdos y tu historial de estudio. No incluye la clave de la IA ni los borradores de documentos.' }),
